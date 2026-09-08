@@ -529,18 +529,12 @@ Lie-Trotter bound for general <code>Γ</code>. </div></div>
   <div class="prose">Let H = <span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ=1</span></span></span> H<sub>γ</sub> be a Hamiltonian consisting of Γ summands and t ≥ 0. Let 𝒮<sub>2</sub>(t) = <span class="bigop">∏<span class="lim"><span class="up">1</span><span class="down">γ=Γ</span></span></span> e<sup>-i(t/2)H<sub>γ</sub></sup> <span class="bigop">∏<span class="lim"><span class="up">Γ</span><span class="down">γ=1</span></span></span> e<sup>-i(t/2)H<sub>γ</sub></sup> be the second-order Suzuki formula. Then, the additive Trotter error can be bounded as ‖𝒮<sub>2</sub>(t) − e<sup>-itH</sup>‖ ≤ (t<sup>3</sup>/12) <span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ<sub>1</sub>=1</span></span></span> ‖[<span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ<sub>3</sub>=γ<sub>1</sub>+1</span></span></span> H<sub>γ<sub>3</sub></sub>, [<span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ<sub>2</sub>=γ<sub>1</sub>+1</span></span></span> H<sub>γ<sub>2</sub></sub>, H<sub>γ<sub>1</sub></sub>]]‖ + (t<sup>3</sup>/24) <span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ<sub>1</sub>=1</span></span></span> ‖[H<sub>γ<sub>1</sub></sub>, [H<sub>γ<sub>1</sub></sub>, <span class="bigop">Σ<span class="lim"><span class="up">Γ</span><span class="down">γ<sub>2</sub>=γ<sub>1</sub>+1</span></span></span> H<sub>γ<sub>2</sub></sub>]]‖.</div>
   <div class="declblock"><code class="decl">TrotterError.secondOrder_bound</code>
 <span class="src">TrotterError/Prefactor.lean:622</span>
-<pre class="lean"><code>theorem secondOrder_bound {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℚ 𝔸] [NormedAlgebra ℝ 𝔸]
-    [CompleteSpace 𝔸] [StarRing 𝔸] [CStarRing 𝔸] [Nontrivial 𝔸] [StarModule ℝ 𝔸]
-    (Γ : ℕ) (K : Fin Γ → 𝔸) (h : ∀ γ, star (K γ) = -(K γ)) :
-    ∀ t : ℝ, 0 ≤ t →
-      ‖suzuki2 K t - exp (t • ∑ γ, K γ)‖ ≤
-        (t ^ 3 / 12) * ∑ γ₁ : Fin Γ, ‖adPow (upperSum K γ₁) 2 (K γ₁)‖
-        + (t ^ 3 / 24) * ∑ γ₁ : Fin Γ, ‖adPow (K γ₁) 2 (upperSum K γ₁)‖</code></pre>
 <div class="doc"><code>prop:pf2_bound</code> (prefactor.tex:105–114, anti-Hermitian-generator form): the tight second-order
 Suzuki bound for general <code>Γ</code>. </div></div>
 </div>
 </section>
 </main>
-<footer><p>Generated from <code>paper-statements.json</code> + <code>informalizations.json</code>. Source: <code>TrotterError/</code>.</p></footer>
+<footer><p><a href="dependency-graph.svg">Dependency graph of the TrotterError modules</a></p>
+<p>Generated from <code>paper-statements.json</code> + <code>informalizations.json</code>. Source: <code>TrotterError/</code>.</p></footer>
 </body>
 </html>
