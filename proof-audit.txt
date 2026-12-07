@@ -1,8 +1,4 @@
-FQFP Git commit ac027c988b3cdd1fbf74058eba9bf7b43489fa6e
-Lean 4.36.0
-
-Pinned declarations
-
+FQFP Git commit c9400f5cdbb70dad47a36856728e31ce4a747b63
 FQFP.coeff_polygonSeries_sub_one_eq_zero.{u_1} {A : Type u_1} [Ring A] [Algebra ℂ A] {q : ℕ} (hq : 2 ≤ q)
   (F : (PowerSeries A)ˣ) (hF : PowerSeries.constantCoeff ↑F = 1) {n : ℕ} (hnq : n < q) :
   (PowerSeries.coeff n) (↑(FQFP.polygonSeries q F) - 1) = 0
@@ -195,38 +191,45 @@ TrotterError.trotter_number_one_norm_scaling.{u_1} {Υ Γ : ℕ} {𝔸 : Type u_
   (fun r => ‖P.eval H (t / ↑r) ^ r - NormedSpace.exp (t • ∑ γ, H γ)‖) =O[Filter.atTop] fun r => (↑r ^ p)⁻¹
 'TrotterError.trotter_number_one_norm_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
 TrotterError.firstOrder_bound.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸]
-  [CStarRing 𝔸] [Nontrivial 𝔸] [StarModule ℝ 𝔸] (Γ : ℕ) (K : Fin Γ → 𝔸) (h : ∀ (γ : Fin Γ), star (K γ) = -K γ) (t : ℝ) :
+  [CStarRing 𝔸] [StarModule ℝ 𝔸] (Γ : ℕ) (K : Fin Γ → 𝔸) (h : ∀ (γ : Fin Γ), star (K γ) = -K γ) (t : ℝ) :
   0 ≤ t →
     ‖TrotterError.lieTrotter K t - NormedSpace.exp (t • ∑ γ, K γ)‖ ≤
       t ^ 2 / 2 * ∑ γ₁, ‖⁅TrotterError.upperSum K γ₁, K γ₁⁆‖
 'TrotterError.firstOrder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 TrotterError.secondOrder_bound.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸]
-  [CStarRing 𝔸] [Nontrivial 𝔸] [StarModule ℝ 𝔸] (Γ : ℕ) (K : Fin Γ → 𝔸) (h : ∀ (γ : Fin Γ), star (K γ) = -K γ) (t : ℝ) :
+  [CStarRing 𝔸] [StarModule ℝ 𝔸] (Γ : ℕ) (K : Fin Γ → 𝔸) (h : ∀ (γ : Fin Γ), star (K γ) = -K γ) (t : ℝ) :
   0 ≤ t →
     ‖TrotterError.suzuki2 K t - NormedSpace.exp (t • ∑ γ, K γ)‖ ≤
       t ^ 3 / 12 * ∑ γ₁, ‖(TrotterError.adPow (TrotterError.upperSum K γ₁) 2) (K γ₁)‖ +
         t ^ 3 / 24 * ∑ γ₁, ‖(TrotterError.adPow (K γ₁) 2) (TrotterError.upperSum K γ₁)‖
 'TrotterError.secondOrder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 TrotterError.secondOrder_twoTerm.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸]
-  [CStarRing 𝔸] [Nontrivial 𝔸] [StarModule ℝ 𝔸] (A B : 𝔸) (hA : star A = -A) (hB : star B = -B) (t : ℝ) :
+  [CStarRing 𝔸] [StarModule ℝ 𝔸] (A B : 𝔸) (hA : star A = -A) (hB : star B = -B) (t : ℝ) :
   0 ≤ t →
     ‖NormedSpace.exp ((t / 2) • A) * NormedSpace.exp (t • B) * NormedSpace.exp ((t / 2) • A) -
           NormedSpace.exp (t • (A + B))‖ ≤
       t ^ 3 / 12 * ‖(TrotterError.adPow B 2) A‖ + t ^ 3 / 24 * ‖(TrotterError.adPow A 2) B‖
 'TrotterError.secondOrder_twoTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
-TrotterError.suzuki_eq_eval.{u_1} {Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] (K : Fin Γ → 𝔸) (k : ℕ)
-  (hk : 1 ≤ k) (t : ℝ) : TrotterError.suzuki k K t = (TrotterError.suzukiData k Γ).eval K t
+TrotterError.suzuki_eq_eval.{u_1} {Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedSpace ℝ 𝔸] (K : Fin Γ → 𝔸) (k : ℕ+)
+  (t : ℝ) : TrotterError.suzuki k K t = (TrotterError.suzukiData k Γ).eval K t
 'TrotterError.suzuki_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
-TrotterError.suzukiData_succ_eval.{u_1} {Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸] (k : ℕ) [NormedSpace ℝ 𝔸] (K : Fin Γ → 𝔸)
+TrotterError.suzukiData_succ_eval.{u_1} {Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸] (k : ℕ+) [NormedSpace ℝ 𝔸] (K : Fin Γ → 𝔸)
   (t : ℝ) :
-  (TrotterError.suzukiData (k + 2) Γ).eval K t =
-    (TrotterError.suzukiData (k + 1) Γ).eval K (TrotterError.suzukiU (k + 2) * t) ^ 2 *
-        (TrotterError.suzukiData (k + 1) Γ).eval K ((1 - 4 * TrotterError.suzukiU (k + 2)) * t) *
-      (TrotterError.suzukiData (k + 1) Γ).eval K (TrotterError.suzukiU (k + 2) * t) ^ 2
+  (TrotterError.suzukiData (k + 1) Γ).eval K t =
+    (TrotterError.suzukiData k Γ).eval K (TrotterError.suzukiU (↑k + 1) * t) ^ 2 *
+        (TrotterError.suzukiData k Γ).eval K ((1 - 4 * TrotterError.suzukiU (↑k + 1)) * t) *
+      (TrotterError.suzukiData k Γ).eval K (TrotterError.suzukiU (↑k + 1) * t) ^ 2
 'TrotterError.suzukiData_succ_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 TrotterError.isOrderOf_suzuki2Data.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] {Γ : ℕ}
   (H : Fin Γ → A) : (TrotterError.suzuki2Data Γ).IsOrderOf 2 H
 'TrotterError.isOrderOf_suzuki2Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.expListTerm_suzukiData.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] {Γ : ℕ} [Algebra ℚ A]
+  (k : ℕ+) (H : Fin Γ → A) (s : ℕ) :
+  s ≤ 2 * ↑k → FQFP.expListTerm ((TrotterError.suzukiData k Γ).generatorList H) s = (↑s.factorial)⁻¹ • (∑ i, H i) ^ s
+'TrotterError.expListTerm_suzukiData' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.isOrderOf_suzukiData.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] {Γ : ℕ} [CompleteSpace A]
+  (k : ℕ+) (H : Fin Γ → A) : (TrotterError.suzukiData k Γ).IsOrderOf (2 * ↑k) H
+'TrotterError.isOrderOf_suzukiData' depends on axioms: [propext, Classical.choice, Quot.sound]
 FQFP.BCH.isLittleO_fiveStageStrangProduct_sub_exp_sub_quintic.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A]
   [CompleteSpace A] (a b : A) (p : ℝ) (hp : FQFP.BCH.IsSuzukiCubic p) :
   (fun t =>
@@ -236,6 +239,14 @@ FQFP.BCH.isLittleO_fiveStageStrangProduct_sub_exp_sub_quintic.{u_1} {A : Type u_
 'FQFP.BCH.isLittleO_fiveStageStrangProduct_sub_exp_sub_quintic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Qudit.expListProduct_fiveStageStrangPath_eq_suzuki {H : Qudit} {r : ℕ} (A : Fin 2 → H.Operator) (τ : ℝ)
+  (σ : Fin r → Equiv.Perm (Fin 2)) :
+  FQFP.expListProduct (Qudit.fiveStageStrangPath A FQFP.BCH.suzukiP σ) τ =
+    FQFP.expListProduct (Qudit.productFormulaPath (TrotterError.suzukiData 2 2) A σ) τ
+'Qudit.expListProduct_fiveStageStrangPath_eq_suzuki' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.length_fiveStageStrangPath {H : Qudit} {r : ℕ} (A : Fin 2 → H.Operator) (p : ℝ) (σ : Fin r → Equiv.Perm (Fin 2)) :
+  (Qudit.fiveStageStrangPath A p σ).length = r * 11
+'Qudit.length_fiveStageStrangPath' depends on axioms: [propext, Classical.choice, Quot.sound]
 FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℚ A]
   [CompleteSpace A] [StarRing A] [CStarRing A] [StarModule ℝ A] (a b : A) (ha : star a = -a) (hb : star b = -b)
   (h : ℝ) :
@@ -373,26 +384,6 @@ FQFP.BCH.isBigO_suzukiProduct_pow_sub_exp_of_skewAdjoint_of_integral_eq_zero.{u_
 'FQFP.BCH.isBigO_suzukiProduct_pow_sub_exp_of_skewAdjoint_of_integral_eq_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-TrotterError.ProductFormulaData.eval_zero.{u_1} {Υ Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸]
-  (P : TrotterError.ProductFormulaData Υ Γ) [NormedSpace ℝ 𝔸] (H : Fin Γ → 𝔸) : P.eval H 0 = 1
-'TrotterError.ProductFormulaData.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-QuantumProgram.LocalHamiltonianLayer {N : ℕ} (D : Fin N → Qudit) (k : ℕ) : Type
-'QuantumProgram.LocalHamiltonianLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
-QuantumProgram.LocalHamiltonianLayer.support_nonempty {N k : ℕ} {D : Fin N → Qudit}
-  (L : QuantumProgram.LocalHamiltonianLayer D k) (i : Fin L.count) : (L.interaction.support i).Nonempty
-'QuantumProgram.LocalHamiltonianLayer.support_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-Working-tree candidates
-
-Lean checked these declarations separately against the local working tree. They have no source at the Git commit above.
-
-TrotterError.expListTerm_suzukiData.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] {Γ : ℕ} [Algebra ℚ A]
-  (k : ℕ+) (H : Fin Γ → A) (s : ℕ) :
-  s ≤ 2 * ↑k → FQFP.expListTerm ((TrotterError.suzukiData k Γ).generatorList H) s = (↑s.factorial)⁻¹ • (∑ i, H i) ^ s
-'TrotterError.expListTerm_suzukiData' depends on axioms: [propext, Classical.choice, Quot.sound]
-TrotterError.isOrderOf_suzukiData.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] {Γ : ℕ} [CompleteSpace A]
-  (k : ℕ+) (H : Fin Γ → A) : (TrotterError.suzukiData k Γ).IsOrderOf (2 * ↑k) H
-'TrotterError.isOrderOf_suzukiData' depends on axioms: [propext, Classical.choice, Quot.sound]
 Qudit.QuantumChannel.diamondNorm_randomUnitary_sub_le.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι] (p : ι → ℝ)
   (hp : ∀ (i : ι), 0 ≤ p i) (hs : ∑ i, p i = 1) (U : ι → ↥(unitary H.Operator)) (V : ↥(unitary H.Operator)) {a b : ℝ}
   (ha : ∀ (i : ι), ‖↑(U i) - ↑V‖ ≤ a) (hb : ‖∑ i, ↑(p i) • ↑(U i) - ↑V‖ ≤ b) :
@@ -453,3 +444,444 @@ Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le {H : Qudit} {L : ℕ} (k : ℕ
         (Qudit.randomizedSuzukiStep k A hA (t / ↑r)).toSuperoperator ^ r).diamondNorm ≤
     Qudit.randomizedSuzukiErrorBound (2 * ↑k) L (↑(TrotterError.suzukiStages k) * (Λ * |t|)) ↑r
 'Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.randomizedLieTrotter_precision_and_cost {H : Qudit} {L : ℕ} (A : Fin L → H.Operator)
+  (hA : ∀ (i : Fin L), star (A i) = -A i) (t Λ ε : ℝ) (hΛ : 0 ≤ Λ) (hε : 0 < ε) (hbound : ∀ (i : Fin L), ‖A i‖ ≤ Λ) :
+  have r := TrotterError.randomizedLieTrotterSlices L |t| Λ ε;
+  ((Qudit.QuantumChannel.ofUnitary (Qudit.exactEvolution A hA t)).toSuperoperator -
+          (Qudit.randomizedLieTrotterStep A hA (t / ↑r)).toSuperoperator ^ r).diamondNorm ≤
+      ε ∧
+    ∀ (branch : Fin r → Fin 2), (Qudit.lieTrotterPath A branch).length = r * L
+'Qudit.randomizedLieTrotter_precision_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.lieTrotterPath_length_le_rate {H : Qudit} (Λ : ℝ) (hΛ : 0 ≤ Λ) :
+  ∃ C,
+    0 < C ∧
+      ∀ (T ε : ℝ) (L : ℕ),
+        1 ≤ T * ↑L →
+          0 < ε →
+            ε ≤ 1 →
+              ∀ (A : Fin L → H.Operator) (branch : Fin (TrotterError.randomizedLieTrotterSlices L T Λ ε) → Fin 2),
+                ↑(Qudit.lieTrotterPath A branch).length ≤ C * (T * ↑L ^ 2 * (T * ↑L / ε) ^ 2⁻¹)
+'Qudit.lieTrotterPath_length_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.randomizedSuzuki_precision_and_cost {H : Qudit} {L : ℕ} (k : ℕ+) (A : Fin L → H.Operator)
+  (hA : ∀ (i : Fin L), star (A i) = -A i) (t Λ ε : ℝ) (hΛ : 0 ≤ Λ) (hε : 0 < ε) (hbound : ∀ (i : Fin L), ‖A i‖ ≤ Λ) :
+  have r := TrotterError.randomizedSuzukiSlices k L |t| Λ ε;
+  ((Qudit.QuantumChannel.ofUnitary (Qudit.exactEvolution A hA t)).toSuperoperator -
+          (Qudit.randomizedSuzukiStep k A hA (t / ↑r)).toSuperoperator ^ r).diamondNorm ≤
+      ε ∧
+    ∀ (σ : Fin r → Equiv.Perm (Fin L)),
+      (Qudit.productFormulaPath (TrotterError.suzukiData k L) A σ).length = r * (TrotterError.suzukiStages k * L)
+'Qudit.randomizedSuzuki_precision_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.randomizedSuzukiPath_length_le_rate {H : Qudit} (k : ℕ+) (Λ : ℝ) (hΛ : 0 ≤ Λ) :
+  have n := 2 * ↑k;
+  ∃ C,
+    0 < C ∧
+      ∀ (T ε : ℝ) (L : ℕ),
+        0 ≤ T →
+          1 ≤ T * ↑L →
+            0 < ε →
+              ε ≤ 1 →
+                ∀ (A : Fin L → H.Operator)
+                  (σ : Fin (TrotterError.randomizedSuzukiSlices k L T Λ ε) → Equiv.Perm (Fin L)),
+                  ↑(Qudit.productFormulaPath (TrotterError.suzukiData k L) A σ).length ≤
+                    C * (T * ↑L ^ 2 * max ((T * ↑L / ε) ^ (↑(2 * n + 1))⁻¹) ((T / ε) ^ (↑n)⁻¹))
+'Qudit.randomizedSuzukiPath_length_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.deterministicSuzuki_precision_and_cost {H : Qudit} {L : ℕ} (k : ℕ+) (A : Fin L → H.Operator)
+  (hA : ∀ (i : Fin L), star (A i) = -A i) (t Λ ε : ℝ) (hΛ : 0 ≤ Λ) (hε : 0 < ε) (hbound : ∀ (i : Fin L), ‖A i‖ ≤ Λ) :
+  have r := TrotterError.deterministicSuzukiSlices k L |t| Λ ε;
+  ((Qudit.QuantumChannel.ofUnitary (Qudit.exactEvolution A hA t)).toSuperoperator -
+          (Qudit.QuantumChannel.ofUnitary
+                (Qudit.productFormulaEvolution (TrotterError.suzukiData k L) A hA (t / ↑r))).toSuperoperator ^
+            r).diamondNorm ≤
+      ε ∧
+    (Qudit.productFormulaPath (TrotterError.suzukiData k L) A fun x => Equiv.refl (Fin L)).length =
+      r * (TrotterError.suzukiStages k * L)
+'Qudit.deterministicSuzuki_precision_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.deterministicSuzukiPath_length_le_rate {H : Qudit} (k : ℕ+) (Λ : ℝ) (hΛ : 0 ≤ Λ) :
+  have n := 2 * ↑k;
+  ∃ C,
+    0 < C ∧
+      ∀ (T ε : ℝ) (L : ℕ),
+        1 ≤ T * ↑L →
+          0 < ε →
+            ε ≤ 1 →
+              ∀ (A : Fin L → H.Operator),
+                ↑(Qudit.productFormulaPath (TrotterError.suzukiData k L) A fun x => Equiv.refl (Fin L)).length ≤
+                  C * (T * ↑L ^ 2 * (T * ↑L / ε) ^ (↑n)⁻¹)
+'Qudit.deterministicSuzukiPath_length_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.toSuperoperator_qDriftStep.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι] (K : ι → ↥(selfAdjoint H.Operator))
+  (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i) (s : ℝ) :
+  (Qudit.qDriftStep K h hh hpos s).toSuperoperator =
+    ∑ i,
+      ↑(h i / ∑ j, h j) •
+        (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (K i) ((∑ j, h j) * s))).toSuperoperator
+'Qudit.toSuperoperator_qDriftStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.toSuperoperator_qDriftStep_pow.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι] (K : ι → ↥(selfAdjoint H.Operator))
+  (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i) (s : ℝ) (n : ℕ) :
+  (Qudit.qDriftStep K h hh hpos s).toSuperoperator ^ n =
+    ∑ ω,
+      ↑(∏ k, h (ω k) / ∑ j, h j) •
+        (Qudit.QuantumChannel.ofUnitary
+            (Qudit.QuantumChannel.unitaryPath (fun i => Qudit.hamiltonianRotation (K i) ((∑ j, h j) * s))
+              ω)).toSuperoperator
+'Qudit.toSuperoperator_qDriftStep_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.half_diamondNorm_qDriftStep_sub_le.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (s : ℝ) :
+  ((Qudit.qDriftStep K h hh hpos s).toSuperoperator -
+          (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) s)).toSuperoperator).diamondNorm /
+      2 ≤
+    2 * ((∑ i, h i) * s) ^ 2
+'Qudit.half_diamondNorm_qDriftStep_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.half_diamondNorm_qDriftStep_sub_le_exp.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (s : ℝ) :
+  ((Qudit.qDriftStep K h hh hpos s).toSuperoperator -
+          (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) s)).toSuperoperator).diamondNorm /
+      2 ≤
+    2 * ((∑ i, h i) * s) ^ 2 * Real.exp ((2 * ∑ i, h i) * |s|)
+'Qudit.half_diamondNorm_qDriftStep_sub_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.half_diamondNorm_qDriftStep_pow_sub_le.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (t : ℝ) {n : ℕ} (hn : 0 < n) :
+  ((Qudit.qDriftStep K h hh hpos (t / ↑n)).toSuperoperator ^ n -
+          (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) t)).toSuperoperator).diamondNorm /
+      2 ≤
+    2 * ((∑ i, h i) * t) ^ 2 / ↑n
+'Qudit.half_diamondNorm_qDriftStep_pow_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.half_diamondNorm_qDriftStep_pow_sub_le_exp.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (t : ℝ) {n : ℕ} (hn : 0 < n) :
+  ((Qudit.qDriftStep K h hh hpos (t / ↑n)).toSuperoperator ^ n -
+          (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) t)).toSuperoperator).diamondNorm /
+      2 ≤
+    2 * ((∑ i, h i) * t) ^ 2 / ↑n * Real.exp ((2 * ∑ i, h i) * |t| / ↑n)
+'Qudit.half_diamondNorm_qDriftStep_pow_sub_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.traceDistance_qDriftStep_iterate_le.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (t : ℝ) {n : ℕ} (hn : 0 < n) (ρ : H.Density) :
+  ((Qudit.qDriftStep K h hh hpos (t / ↑n)).map^[n] ρ).traceDistance
+      ((Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) t)).map ρ) ≤
+    2 * ((∑ i, h i) * t) ^ 2 / ↑n
+'Qudit.traceDistance_qDriftStep_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.abs_sum_probability_qDriftStep_iterate_sub_le.{u_1, u_2} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hpos : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) {κ : Type u_2} [Fintype κ] (M : H.POVM κ) (S : Finset κ) (t : ℝ) {n : ℕ} (hn : 0 < n)
+  (ρ : H.Density) :
+  |∑ k ∈ S, M.probability ((Qudit.qDriftStep K h hh hpos (t / ↑n)).map^[n] ρ) k -
+        ∑ k ∈ S,
+          M.probability ((Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) t)).map ρ) k| ≤
+    2 * ((∑ i, h i) * t) ^ 2 / ↑n
+'Qudit.abs_sum_probability_qDriftStep_iterate_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.qDrift_precision_and_cost.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (t : ℝ)
+  {ε : ℝ} (hε : 0 < ε) :
+  have n := Qudit.qDriftSteps (∑ i, h i) t ε;
+  have Φ := (Qudit.qDriftAverage K h hh t ε).toSuperoperator;
+  (Φ - (Qudit.QuantumChannel.ofUnitary (Qudit.hamiltonianRotation (∑ i, h i • K i) t)).toSuperoperator).diamondNorm /
+        2 ≤
+      ε ∧
+    ↑n ≤ 2 * ((∑ i, h i) * t) ^ 2 / ε + 1 ∧
+      Φ =
+          ∑ ω,
+            ↑(Qudit.qDriftPathWeight h ω) •
+              (QuantumProgram.UnitaryProgram.sequence (QuantumProgram.qDriftGates K h t ω)).toChannel.toSuperoperator ∧
+        ∀ (ω : Fin n → ι),
+          (QuantumProgram.qDriftGates K h t ω).length = n ∧
+            (QuantumProgram.UnitaryProgram.sequence (QuantumProgram.qDriftGates K h t ω)).toOperator =
+              ↑(Qudit.qDriftPathUnitary K h t ω)
+'QuantumProgram.qDrift_precision_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.qDriftSteps_le_card_sq_rate.{u_1} {ι : Type u_1} [Fintype ι] (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) {Λ t ε : ℝ}
+  (hΛ : ∀ (i : ι), h i ≤ Λ) (hε : 0 < ε) (hx : 1 ≤ ((∑ i, h i) * t) ^ 2 / ε) :
+  ↑(Qudit.qDriftSteps (∑ i, h i) t ε) ≤ 3 * (↑(Fintype.card ι) ^ 2 * (Λ * t) ^ 2 / ε)
+'Qudit.qDriftSteps_le_card_sq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.qDriftSteps_le_card_rate.{u_1} {ι : Type u_1} [Fintype ι] (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) {Λ t ε : ℝ}
+  (hs : ∑ i, h i ≤ √↑(Fintype.card ι) * Λ) (hε : 0 < ε) (hx : 1 ≤ ((∑ i, h i) * t) ^ 2 / ε) :
+  ↑(Qudit.qDriftSteps (∑ i, h i) t ε) ≤ 3 * (↑(Fintype.card ι) * (Λ * t) ^ 2 / ε)
+'Qudit.qDriftSteps_le_card_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.controlledQDrift_precision_and_cost.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (t : ℝ)
+  {ε : ℝ} (hε : 0 < ε) :
+  have n := Qudit.qDriftSteps (∑ i, h i) t ε;
+  have C := ⇑(Qudit.Qubit.controlledHamiltonian H) ∘ K;
+  have U := Qudit.hamiltonianRotation (∑ i, h i • K i) t;
+  ((Qudit.qDriftAverage C h hh t ε).toSuperoperator -
+            (Qudit.QuantumChannel.ofIsometry
+                (Qudit.Qubit.controlled (Qudit.unitaryHom U))).toSuperoperator).diamondNorm /
+        2 ≤
+      ε ∧
+    ∀ (ω : Fin n → ι),
+      (QuantumProgram.qDriftGates C h t ω).length = n ∧
+        (QuantumProgram.UnitaryProgram.sequence (QuantumProgram.qDriftGates C h t ω)).toOperator =
+          Qudit.Qubit.controlledOp ↑(Qudit.qDriftPathUnitary K h t ω)
+'QuantumProgram.controlledQDrift_precision_and_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.denote_qDriftHalfAngleGates.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (Q : ι → ↥(unitary H.Operator))
+  (hQ : ∀ (i : ι), star ↑(Q i) * ↑(K i) * ↑(Q i) = -↑(K i)) (t : ℝ) {n : ℕ} (ω : Fin n → ι) :
+  QuantumProgram.StraightLine.denote QuantumProgram.ControlledRotationGate.program
+      (QuantumProgram.qDriftHalfAngleGates K h Q t ω) =
+    (QuantumProgram.UnitaryProgram.sequence
+        (QuantumProgram.qDriftGates (⇑(Qudit.Qubit.controlledHamiltonian H) ∘ K) h t ω)).toOperator
+'QuantumProgram.denote_qDriftHalfAngleGates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.qDriftHalfAngleGates_counts.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (Q : ι → ↥(unitary H.Operator)) (t : ℝ) {n : ℕ} (ω : Fin n → ι) :
+  have gates := QuantumProgram.qDriftHalfAngleGates K h Q t ω;
+  List.countP QuantumProgram.ControlledRotationGate.isRotation gates = 2 * n ∧
+    List.countP (fun g => !g.isRotation) gates = 2 * n
+'QuantumProgram.qDriftHalfAngleGates_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.half_diamondNorm_qDriftHalfAngleGates_sub_le.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (Q : ι → ↥(unitary H.Operator))
+  (hQ : ∀ (i : ι), star ↑(Q i) * ↑(K i) * ↑(Q i) = -↑(K i)) (hh : ∀ (i : ι), 0 ≤ h i) (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1)
+  (t : ℝ) {ε : ℝ} (hε : 0 < ε) :
+  have n := Qudit.qDriftSteps (∑ i, h i) t ε;
+  have Φ :=
+    ∑ ω,
+      ↑(Qudit.qDriftPathWeight h ω) •
+        (QuantumProgram.StraightLine.program QuantumProgram.ControlledRotationGate.program
+              (QuantumProgram.qDriftHalfAngleGates K h Q t ω)).toChannel.toSuperoperator;
+  have U := Qudit.hamiltonianRotation (∑ i, h i • K i) t;
+  (Φ - (Qudit.QuantumChannel.ofIsometry (Qudit.Qubit.controlled (Qudit.unitaryHom U))).toSuperoperator).diamondNorm /
+      2 ≤
+    ε
+'QuantumProgram.half_diamondNorm_qDriftHalfAngleGates_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.continuousRotations_lower {m : ℕ} (ε : Fin m → ℝ) (hε : ∀ (j : Fin m), 0 < ε j)
+  (hs : 0 < ∑ j, ε j) :
+  (Real.pi * QuantumProgram.PhaseEstimation.weightSum m) ^ 2 / ∑ j, ε j ≤
+    QuantumProgram.PhaseEstimation.continuousRotations ε
+'QuantumProgram.PhaseEstimation.continuousRotations_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.continuousRotations_allocation {m : ℕ} (hm : 0 < m) {E : ℝ} (hE : 0 < E) :
+  QuantumProgram.PhaseEstimation.continuousRotations (QuantumProgram.PhaseEstimation.allocation m E) =
+    (Real.pi * QuantumProgram.PhaseEstimation.weightSum m) ^ 2 / E
+'QuantumProgram.PhaseEstimation.continuousRotations_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QuantumProgram.PhaseEstimation.sum_path_rotations.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι] {m : ℕ}
+  (K : ι → ↥(selfAdjoint H.Operator)) (w : ι → ℝ) (hw : ∑ i, w i = 1 / 2) (Q : ι → ↥(unitary H.Operator))
+  (ε : Fin m → ℝ)
+  (ω :
+    (j : Fin m) →
+      Fin (Qudit.qDriftSteps (∑ i, w i) (-(Real.pi * QuantumProgram.PhaseEstimation.weight ↑j)) (ε j)) → ι) :
+  ∑ j,
+      List.countP QuantumProgram.ControlledRotationGate.isRotation
+        (QuantumProgram.qDriftHalfAngleGates K w Q (-(Real.pi * QuantumProgram.PhaseEstimation.weight ↑j)) (ω j)) =
+    QuantumProgram.PhaseEstimation.rotations ε
+'QuantumProgram.PhaseEstimation.sum_path_rotations' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.rotations_allocation_le {m : ℕ} (hm : 0 < m) {E : ℝ} (hE : 0 < E) :
+  ↑(QuantumProgram.PhaseEstimation.rotations (QuantumProgram.PhaseEstimation.allocation m E)) ≤
+    (Real.pi * (2 * (2 ^ m - 1))) ^ 2 / E + 2 * ↑m
+'QuantumProgram.PhaseEstimation.rotations_allocation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.estimate_energy_success.{u_1} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hs : 0 < ∑ i, h i)
+  (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (v : H.UnitState) {E d P : ℝ} (hv : ↑(∑ i, h i • K i) ↑v = ↑E • ↑v) (hd : 0 < d)
+  (hp : 0 < P) (hl : d / (2 * ∑ i, h i) < E / (2 * ∑ i, h i) + 1 / 2)
+  (hr : E / (2 * ∑ i, h i) + 1 / 2 < 1 - d / (2 * ∑ i, h i)) :
+  have Λ := ∑ i, h i;
+  have m := QuantumProgram.PhaseEstimation.confidenceBits (d / (2 * Λ)) (2 * P / 3);
+  have out :=
+    (QuantumProgram.PhaseEstimation.decode H m).map
+      (QuantumProgram.PhaseEstimation.estimate K (QuantumProgram.PhaseEstimation.strengths h) ⋯
+        (QuantumProgram.PhaseEstimation.tolerance m (P / 6)) (Qudit.Density.pure v) m);
+  1 - P ≤
+    ∑ y ∈ QuantumProgram.PhaseEstimation.energyWords m Λ E d,
+      (Qudit.POVM.ofBasis (QuantumProgram.registerBasis (Qudit.ZBasis 2) m)).probability out y
+'QuantumProgram.PhaseEstimation.estimate_energy_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.spectral_energy_success.{u_1, u_2} {H : Qudit} {ι : Type u_1} [Fintype ι]
+  (K : ι → ↥(selfAdjoint H.Operator)) {κ : Type u_2} [Fintype κ] (b : OrthonormalBasis κ ℂ H.state) (ρ : H.Density)
+  (h : ι → ℝ) (hh : ∀ (i : ι), 0 ≤ h i) (hs : 0 < ∑ i, h i) (hK : ∀ (i : ι), ‖↑(K i)‖ ≤ 1) (E : κ → ℝ) {d P : ℝ}
+  (hd : 0 < d) (hp : 0 < P) (hv : ∀ (k : κ), ↑(∑ i, h i • K i) (b k) = ↑(E k) • b k)
+  (hl : ∀ (k : κ), d / (2 * ∑ i, h i) < E k / (2 * ∑ i, h i) + 1 / 2)
+  (hr : ∀ (k : κ), E k / (2 * ∑ i, h i) + 1 / 2 < 1 - d / (2 * ∑ i, h i)) :
+  have Λ := ∑ i, h i;
+  have m := QuantumProgram.PhaseEstimation.confidenceBits (d / (2 * Λ)) (2 * P / 3);
+  have out := fun k =>
+    (QuantumProgram.PhaseEstimation.decode H m).map
+      (QuantumProgram.PhaseEstimation.estimate K (QuantumProgram.PhaseEstimation.strengths h) ⋯
+        (QuantumProgram.PhaseEstimation.tolerance m (P / 6)) (Qudit.Density.pure (Qudit.UnitState.ofBasis b k)) m);
+  1 - P ≤
+    ∑ k,
+      (Qudit.POVM.ofBasis b).probability ρ k *
+        ∑ y ∈ QuantumProgram.PhaseEstimation.energyWords m Λ (E k) d,
+          (Qudit.POVM.ofBasis (QuantumProgram.registerBasis (Qudit.ZBasis 2) m)).probability (out k) y
+'QuantumProgram.PhaseEstimation.spectral_energy_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.confidence_rotations_le {δ P : ℝ} (hd : 0 < δ) (hw : δ ≤ 1 / 2) (hp : 0 < P)
+  (hP : P ≤ 1) :
+  ↑(QuantumProgram.PhaseEstimation.rotations
+        (QuantumProgram.PhaseEstimation.allocation (QuantumProgram.PhaseEstimation.confidenceBits δ (2 * P / 3))
+          (P / 6))) ≤
+    (864 * Real.pi ^ 2 + 12) / (δ ^ 2 * P ^ 3)
+'QuantumProgram.PhaseEstimation.confidence_rotations_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.PhaseEstimation.continuous_phase_model {Λ d P : ℝ} (hd : d ≠ 0) (hp : P ≠ 0) :
+  (2 * Real.pi * (Λ * (1 + 2 * P / 3) / (2 * d * (2 * P / 3)))) ^ 2 / (P / 6) =
+    27 * Real.pi ^ 2 / 2 * Λ ^ 2 * (1 + 2 * P / 3) ^ 2 / (d ^ 2 * P ^ 3)
+'QuantumProgram.PhaseEstimation.continuous_phase_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.Interaction.norm_mul_nestedComm_mul_le {S : Qudit} {N : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  {q k : ℕ} {g Δ : ℝ} (P : Fin (q + 1) → TrotterError.Interaction D) {R : S.Operator} (hR : IsStarProjection R)
+  (hg : 0 ≤ g) (hΔ : 0 ≤ Δ) (hp : ∀ (j : Fin (q + 1)) (i : (P j).Label), LinearMap.IsPositive ((P j).term i))
+  (hl : ∀ (j : Fin (q + 1)), (P j).Bounded k g) (hE : ∀ (j : Fin (q + 1)), R * (P j).total * R ≤ Δ • R) :
+  ‖(R * TrotterError.nestedComm fun j => (P j).total) * R‖ ≤ ↑q.factorial * (2 * ↑k * g) ^ q * Δ
+'TrotterError.Interaction.norm_mul_nestedComm_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.Interaction.norm_energyProjection_nestedComm_le {S : Qudit} {N : ℕ}
+  {D : TrotterError.LocalAlgebras N S.Operator} {q k : ℕ} {g E : ℝ} (P : Fin (q + 1) → TrotterError.Interaction D)
+  {H : S.Operator} (hH : LinearMap.IsSymmetric H) (hg : 0 ≤ g) (hE : 0 ≤ E)
+  (hp : ∀ (j : Fin (q + 1)) (i : (P j).Label), LinearMap.IsPositive ((P j).term i))
+  (hl : ∀ (j : Fin (q + 1)), (P j).Bounded k g) (hdom : ∀ (j : Fin (q + 1)), (P j).total ≤ H) :
+  ‖(H.energyProjection hH E * TrotterError.nestedComm fun j => (P j).total) * H.energyProjection hH E‖ ≤
+    ↑q.factorial * (2 * ↑k * g) ^ q * E
+'TrotterError.Interaction.norm_energyProjection_nestedComm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TrotterError.Interaction.sum_norm_inner_nestedComm_le {S : Qudit} {N : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  {q k : ℕ} {g Δ : ℝ} (P : Fin (q + 1) → TrotterError.Interaction D) (x : S.state) (hg : 0 ≤ g)
+  (hp : ∀ (j : Fin (q + 1)) (i : (P j).Label), LinearMap.IsPositive ((P j).term i))
+  (hl : ∀ (j : Fin (q + 1)), (P j).Bounded k g) (hx : ∀ (j : Fin (q + 1)), (inner ℂ x ((P j).total x)).re ≤ Δ) :
+  ∑ a, ‖inner ℂ x ((TrotterError.nestedComm fun i => (P i).term (a i)) x)‖ ≤ ↑q.factorial * (2 * ↑k * g) ^ q * Δ
+'TrotterError.Interaction.sum_norm_inner_nestedComm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.Interaction.norm_energyLeakage_le {S : Qudit} {N : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.Interaction D) {k : ℕ} {g : ℝ} (hk : 0 < k) (hg : 0 < g) (hb : P.Bounded k g) {X : Finset (Fin N)}
+  {O : S.Operator} (hO : O ∈ D.onSites X) (E F : ℝ) (hH : LinearMap.IsSymmetric P.total) :
+  ‖(1 - P.total.energyProjection hH F) * O * P.total.energyProjection hH E‖ ≤
+    ‖O‖ * Real.exp (-(F - E - 3 * g * ↑X.card) / (4 * ↑k * g))
+'TrotterError.Interaction.norm_energyLeakage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.productFormulaDefect_expansion {S : Qudit} {Υ Γ : ℕ} (P : TrotterError.ProductFormulaData Υ Γ)
+  (A : Fin Γ → S.Operator) {p m : ℕ} (hp : 1 ≤ p) (hm : p ≤ m) (horder : P.IsOrderOf p A) (t : ℝ) :
+  Qudit.productFormulaDefect P A t =
+    ∑ q ∈ Finset.Ico p m, t ^ q • Qudit.defectCoeff P A q + Qudit.defectRemainder P A m t
+'Qudit.productFormulaDefect_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.norm_step_mul_energyProjection_le {S : Qudit} {Υ Γ : ℕ} (P : TrotterError.ProductFormulaData Υ Γ)
+  (A : Fin Γ → S.Operator) (ha : ∀ (j : Fin Γ), star (A j) = -A j) (H : S.Operator) (hH : LinearMap.IsSymmetric H)
+  {E F : ℝ} (hEF : E ≤ F) {p m : ℕ} (hp : 1 ≤ p) (hm : p ≤ m) (horder : P.IsOrderOf p A) (t : ℝ) :
+  have R := H.energyProjection hH E;
+  have L := H.energyProjection hH F;
+  ‖(P.eval A t - NormedSpace.exp (t • ∑ j, A j)) * R‖ ≤
+    (∫ (v : ℝ) in 0..|t|, ‖Qudit.defectRemainder P A m (if 0 ≤ t then v else -v)‖) +
+        ∑ q ∈ Finset.Ico p m, |t| ^ (q + 1) / (↑q + 1) * ‖(1 - L) * Qudit.defectCoeff P A q * R‖ +
+      ∑ q ∈ Finset.Ico p m, |t| ^ (q + 1) / (↑q + 1) * ‖L * Qudit.defectCoeff P A q * L‖
+'Qudit.norm_step_mul_energyProjection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.lowEnergyStepError_le_fixedGroups {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) {k p : ℕ} {g E δ t : ℝ}
+  (hk : 0 < k) (hg : 0 < g) (hN : 0 < N) (hb : (TrotterError.Interaction.pooled K).Bounded k g)
+  (hpos :
+    ∀ (i : (TrotterError.Interaction.pooled K).Label),
+      LinearMap.IsPositive ((TrotterError.Interaction.pooled K).term i))
+  (hne : ∀ (i : (TrotterError.Interaction.pooled K).Label), ((TrotterError.Interaction.pooled K).support i).Nonempty)
+  (hΥ : 1 ≤ Υ) (hc : P.CoeffAbsLeOne) (hp : 1 ≤ p) (ho : P.IsOrderOf p (TrotterError.Interaction.groupGenerator K))
+  (hE : 0 ≤ E) (hδ : 0 < δ) (ht : 2 * (↑Υ * ↑Γ) * ↑k * g * |t| ≤ Real.exp (-1)) :
+  have b := ↑Υ * ↑Γ;
+  have F := TrotterError.fixedGroupCutoff E (↑k) g (↑N) δ;
+  Qudit.lowEnergyStepError P K E t ≤ 2 * b / ((↑p + 1) * (1 - Real.exp (-1))) * (2 * b * ↑k * g * |t|) ^ p * F * |t| + δ
+'Qudit.lowEnergyStepError_le_fixedGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.lowEnergyStepError_le_generalGroups {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) {k p : ℕ} {g E δ t : ℝ}
+  (hk : 0 < k) (hg : 0 < g) (hN : 0 < N) (hb : (TrotterError.Interaction.pooled K).Bounded k g)
+  (hpos :
+    ∀ (i : (TrotterError.Interaction.pooled K).Label),
+      LinearMap.IsPositive ((TrotterError.Interaction.pooled K).term i))
+  (hne : ∀ (i : (TrotterError.Interaction.pooled K).Label), ((TrotterError.Interaction.pooled K).support i).Nonempty)
+  (hΥ : 1 ≤ Υ) (hc : P.CoeffAbsLeOne) (hp : 1 ≤ p) (ho : P.IsOrderOf p (TrotterError.Interaction.groupGenerator K))
+  (hE : 0 ≤ E) (hδ : 0 < δ) (hδ' : δ ≤ 1)
+  (ht : 2 * ↑Υ * ↑(TrotterError.lowEnergyTruncation p (↑k) (↑N) δ) * ↑k * g * |t| ≤ 1 / 2) :
+  have m := TrotterError.lowEnergyTruncation p (↑k) (↑N) δ;
+  have F := TrotterError.generalGroupCutoff E (↑k) g (↑N) δ;
+  Qudit.lowEnergyStepError P K E t ≤ 4 * ↑Υ / (↑p + 1) * (2 * ↑Υ * ↑m * ↑k * g * |t|) ^ p * F * |t| + δ
+'Qudit.lowEnergyStepError_le_generalGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.lowEnergySimulationError_le {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) (E t : ℝ) {r : ℕ} (hr : 0 < r) :
+  Qudit.lowEnergySimulationError P K E t r ≤ ↑r * Qudit.lowEnergyStepError P K E (t / ↑r)
+'Qudit.lowEnergySimulationError_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.norm_pow_sub_exactEvolution_mul_energyProjection_le {S : Qudit} {Γ : ℕ} (A : Fin Γ → S.Operator)
+  (hA : ∀ (i : Fin Γ), star (A i) = -A i) (H : S.Operator) (hH : LinearMap.IsSymmetric H)
+  (hgen : ∑ i, A i = -Complex.I • H) (V : ↥(unitary S.Operator)) (E t : ℝ) {r : ℕ} (hr : 0 < r) :
+  ‖(↑V ^ r - ↑(Qudit.exactEvolution A hA t)) * H.energyProjection hH E‖ ≤
+    ↑r * ‖(↑V - ↑(Qudit.exactEvolution A hA (t / ↑r))) * H.energyProjection hH E‖
+'Qudit.norm_pow_sub_exactEvolution_mul_energyProjection_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.lowEnergySimulationError_simulationSteps {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) (general : Bool) {k p : ℕ}
+  {g E ε t : ℝ} (hk : 0 < k) (hg : 0 < g) (hN : 0 < N) (hb : (TrotterError.Interaction.pooled K).Bounded k g)
+  (hpos :
+    ∀ (i : (TrotterError.Interaction.pooled K).Label),
+      LinearMap.IsPositive ((TrotterError.Interaction.pooled K).term i))
+  (hne : ∀ (i : (TrotterError.Interaction.pooled K).Label), ((TrotterError.Interaction.pooled K).support i).Nonempty)
+  (hΥ : 1 ≤ Υ) (hc : P.CoeffAbsLeOne) (hp : 1 ≤ p) (ho : P.IsOrderOf p (TrotterError.Interaction.groupGenerator K))
+  (hE : 0 ≤ E) (hε : 0 < ε) (hε' : ε ≤ 1) {z : ℝ}
+  (hz : TrotterError.stepEnvelope p (if general = true then ↑Υ else ↑Υ * ↑Γ) (↑k) (↑N) (g * |t|) (E * |t|) ε ≤ z) :
+  have c := if general = true then ↑Υ else ↑Υ * ↑Γ;
+  Qudit.lowEnergySimulationError P K E t (TrotterError.simulationSteps general p c (↑k) (g * |t|) (E * |t|) ε z) ≤ ε
+'Qudit.lowEnergySimulationError_simulationSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.stepEnvelope_le_polynomial {p d : ℕ} {c k N s u ε A : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k) (hN : 1 ≤ N)
+  (hε : 0 < ε) (hε' : ε ≤ 1) (hA : 0 ≤ A) (ht : s ≤ A * (N / ε) ^ d) (hu : u ≤ N * s) :
+  have C := 32 + (↑p + 3) + 2 * c * k * A + 8 * c * A + 32 * c * k * A;
+  TrotterError.stepEnvelope p c k N s u ε ≤ C * (N / ε) ^ (d + 2)
+'TrotterError.stepEnvelope_le_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.simulationSteps_le_scaled (general : Bool) {p : ℕ} {c k s u ε z L H : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k)
+  (hs : 0 ≤ s) (hu : 0 ≤ u) (hε : 0 < ε) (hε' : ε ≤ 1) (hL : 1 ≤ L) (hH : 0 ≤ H) (hl : 0 ≤ TrotterError.stepLog z)
+  (hz : TrotterError.stepLog z ≤ H * L) :
+  have B := s * ((u + s * L) / ε) ^ (↑p)⁻¹;
+  have V := if general = true then L else 1;
+  have C := 2 * c * k * (↑p + 3 + H);
+  have J := (1 + 8 * c * (1 + 4 * k * H)) ^ (↑p)⁻¹;
+  ↑(TrotterError.simulationSteps general p c k s u ε z) ≤ (1 + C * (4 + J)) * (1 + V * B)
+'TrotterError.simulationSteps_le_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.registerProductState_simulation_accuracy {N Υ Γ : ℕ} (D : Fin N → Qudit)
+  (v : (i : Fin N) → (D i).UnitState) (P : TrotterError.ProductFormulaData Υ Γ)
+  (K : Fin Γ → TrotterError.Interaction (QuantumProgram.orderedLocalAlgebras D)) (general : Bool) {k p d : ℕ}
+  {g J ε : ℝ} (t : ℝ) (hk : 0 < k) (hg : 0 < g) (hN : 0 < N) (hb : (TrotterError.Interaction.pooled K).Bounded k g)
+  (hpos :
+    ∀ (i : (TrotterError.Interaction.pooled K).Label),
+      LinearMap.IsPositive ((TrotterError.Interaction.pooled K).term i))
+  (hne : ∀ (i : (TrotterError.Interaction.pooled K).Label), ((TrotterError.Interaction.pooled K).support i).Nonempty)
+  (hΥ : 1 ≤ Υ) (hc : P.CoeffAbsLeOne) (hp : 1 ≤ p) (ho : P.IsOrderOf p (TrotterError.Interaction.groupGenerator K))
+  (hJ : 0 < J)
+  (hn : ∀ (i : (TrotterError.Interaction.pooled K).Label), ‖(TrotterError.Interaction.pooled K).term i‖ ≤ J)
+  (hd :
+    ∀ (i : (TrotterError.Interaction.pooled K).Label),
+      (Qudit.overlapNeighborhood (TrotterError.Interaction.pooled K) i).card ≤ d)
+  (hcount : 0 < Fintype.card (TrotterError.Interaction.pooled K).Label) (hd' : 0 < d) (hε : 0 < ε) (hε' : ε ≤ 1) :
+  have ψ := ↑(QuantumProgram.registerProductState D v);
+  have μ := (inner ℂ ψ ((TrotterError.Interaction.pooled K).total ψ)).re;
+  have W := 8 * (16 * ↑(Fintype.card (TrotterError.Interaction.pooled K).Label) * ↑d * J ^ 2);
+  have E := μ + √(2 * W * Real.log (4 / ε));
+  have c := if general = true then ↑Υ else ↑Υ * ↑Γ;
+  have z := TrotterError.stepEnvelope p c (↑k) (↑N) (g * |t|) (E * |t|) (ε / 2);
+  have r := TrotterError.simulationSteps general p c (↑k) (g * |t|) (E * |t|) (ε / 2) z;
+  have A := TrotterError.Interaction.groupGenerator K;
+  0 < r ∧ ‖(P.eval A (t / ↑r) ^ r - NormedSpace.exp (t • ∑ j, A j)) ψ‖ ≤ ε
+'QuantumProgram.registerProductState_simulation_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.productState_fixedSteps_le {p : ℕ} {c k N s μ T W U V ε : ℝ} (hc : 0 ≤ c) (hk : 0 ≤ k) (hN : 1 ≤ N)
+  (hs : 0 ≤ s) (hμ : 0 ≤ μ) (hT : 0 ≤ T) (hW : 0 ≤ W) (hU : 0 ≤ U) (hV : 0 ≤ V) (hε : 0 < ε) (hε' : ε ≤ 1)
+  (hmean : μ * T ≤ U * √N) (hvar : W * T ^ 2 ≤ V * N) :
+  have E := μ + √(2 * W * Real.log (4 / ε));
+  have u := E * T;
+  have j := U + √(2 * V * Real.log (4 / ε));
+  have z := TrotterError.stepEnvelope p c k N s u (ε / 2);
+  have C := TrotterError.stepEnvelope p c k 1 s j (ε / 2);
+  have H := 48 * (Real.log C + 1);
+  ↑(TrotterError.simulationSteps false p c k s u (ε / 2) z) ≤
+    (1 + 2 * c * k * s * (4 + (8 * c * (j + 4 * k * s * H) / (ε / 2)) ^ (↑p)⁻¹)) * N ^ (1 / (2 * ↑p))
+'QuantumProgram.productState_fixedSteps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.norm_simulation_apply_le_of_tail {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) {E t ε : ℝ} (hε : 0 ≤ ε) {r : ℕ}
+  {v : S.state} (hv : ‖v‖ = 1) (hbudget : Qudit.lowEnergySimulationError P K E t r ≤ ε / 2)
+  (htail :
+    have Q := (TrotterError.Interaction.pooled K).total.energyProjection ⋯ E;
+    (inner ℂ v ((1 - Q) v)).re ≤ (ε / 4) ^ 2) :
+  have A := TrotterError.Interaction.groupGenerator K;
+  ‖(P.eval A (t / ↑r) ^ r - NormedSpace.exp (t • ∑ j, A j)) v‖ ≤ ε
+'Qudit.norm_simulation_apply_le_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Qudit.norm_simulation_apply_le_of_gaussian {S : Qudit} {N Υ Γ : ℕ} {D : TrotterError.LocalAlgebras N S.Operator}
+  (P : TrotterError.ProductFormulaData Υ Γ) (K : Fin Γ → TrotterError.Interaction D) {μ t g c ε : ℝ} (hN : 0 < N)
+  (hg : 0 < g) (hc : 0 < c) (hε : 0 < ε) (hε' : ε ≤ 1) {r : ℕ} {v : S.state} (hv : ‖v‖ = 1)
+  (hbudget : Qudit.lowEnergySimulationError P K (μ + Qudit.gaussianEnergyOffset (↑N) g c ε) t r ≤ ε / 2)
+  (htail :
+    have x := Qudit.gaussianEnergyOffset (↑N) g c ε;
+    have Q := (TrotterError.Interaction.pooled K).total.energyProjection ⋯ (μ + x);
+    (inner ℂ v ((1 - Q) v)).re ≤ Real.exp (-(c * x ^ 2 / (↑N * g ^ 2)))) :
+  have A := TrotterError.Interaction.groupGenerator K;
+  ‖(P.eval A (t / ↑r) ^ r - NormedSpace.exp (t • ∑ j, A j)) v‖ ≤ ε
+'Qudit.norm_simulation_apply_le_of_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+TrotterError.ProductFormulaData.eval_zero.{u_1} {Υ Γ : ℕ} {𝔸 : Type u_1} [NormedRing 𝔸]
+  (P : TrotterError.ProductFormulaData Υ Γ) [NormedSpace ℝ 𝔸] (H : Fin Γ → 𝔸) : P.eval H 0 = 1
+'TrotterError.ProductFormulaData.eval_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.LocalHamiltonianLayer {N : ℕ} (D : Fin N → Qudit) (k : ℕ) : Type
+'QuantumProgram.LocalHamiltonianLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuantumProgram.LocalHamiltonianLayer.support_nonempty {N k : ℕ} {D : Fin N → Qudit}
+  (L : QuantumProgram.LocalHamiltonianLayer D k) (i : Fin L.count) : (L.interaction.support i).Nonempty
+'QuantumProgram.LocalHamiltonianLayer.support_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -69,6 +69,7 @@ async function main() {
   for (const paper of data.papers) {
     const item = element("li");
     item.append(link("arXiv:" + paper.id, paper.url), element("h3", paper.title), element("p", paper.authors, "meta"));
+    if (paper.journalUrl) item.append(link("Journal version", paper.journalUrl));
     document.querySelector("#paper-list").append(item);
   }
 

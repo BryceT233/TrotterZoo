@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "repository": "https://github.com/BryceT233/Categorical-Quantum-Mechanics",
-  "commit": "ac027c988b3cdd1fbf74058eba9bf7b43489fa6e",
-  "auditDate": "2026-12-03",
-  "scope": "A result-by-result audit of four arXiv versions against FQFP, covering polygon circuits, deterministic Trotter–Suzuki error bounds, and randomized formulas. The first release indexes the main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific complexity results are outside this release’s scope.",
-  "method": "The audit compares each stated conclusion and its hypotheses with the named Lean entry points at the Git commit above. The proof audit records Lean’s transitive axiom checks. The accompanying result notes identify the main proof steps. Working-tree candidates are shown separately in their rows and acquire permanent links when their proofs land at a Git commit.",
+  "commit": "c9400f5cdbb70dad47a36856728e31ce4a747b63",
+  "auditDate": "2026-12-07",
+  "scope": "An audit of six papers against FQFP. The catalog covers the project’s first Trotter-error formalization, the FQFP authors’ Lean 4 study, polygon product formulas, randomized Trotter–Suzuki and the mixing lemma, qDRIFT and its controlled extensions, and low-energy Trotterization. It indexes main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific resource comparisons are outside the audit.",
+  "method": "The audit compares each indexed conclusion and its hypotheses with the named Lean declarations at the linked Git commit. The proof audit records Lean’s transitive axiom checks. The notes in each row identify the main proof steps and explain any difference in scope.",
   "statuses": [
     {
       "id": "formalized",
@@ -51,6 +51,19 @@
       "title": "Faster quantum simulation by randomization",
       "authors": "Andrew M. Childs, Aaron Ostrander and Yuan Su",
       "url": "https://arxiv.org/html/1805.08385v2"
+    },
+    {
+      "id": "1811.08017v2",
+      "title": "A random compiler for fast Hamiltonian simulation",
+      "authors": "Earl Campbell",
+      "url": "https://arxiv.org/html/1811.08017v2"
+    },
+    {
+      "id": "2504.20746v1",
+      "title": "Trotterization is substantially efficient for low-energy states",
+      "authors": "Kaoru Mizuta and Tomotaka Kuwahara",
+      "url": "https://arxiv.org/html/2504.20746v1",
+      "journalUrl": "https://doi.org/10.1103/q87n-5xhz"
     }
   ],
   "results": [
@@ -118,7 +131,7 @@
         {
           "name": "TrotterError.norm_finiteSweep_polygonCutoff_sub_infiniteSweep_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Sweep/Finite.lean",
-          "line": 217
+          "line": 215
         },
         {
           "name": "TrotterError.norm_finiteSweep_sub_infiniteSweep_le_hamiltonian",
@@ -146,12 +159,12 @@
         {
           "name": "QuantumProgram.polygonCircuit_error_cost",
           "path": "FQFP/QuantumProgram/Circuit/PolygonError.lean",
-          "line": 265
+          "line": 261
         },
         {
           "name": "QuantumProgram.polygonCircuit_half_error_cost",
           "path": "FQFP/QuantumProgram/Circuit/PolygonError.lean",
-          "line": 328
+          "line": 324
         }
       ],
       "dependency": "Finite cutoff → infinite sweep → comparison evolution → analytic polygon cancellation, with stage counting."
@@ -174,12 +187,12 @@
         {
           "name": "QuantumProgram.polygonSimulationCircuit_error_cost",
           "path": "FQFP/QuantumProgram/Circuit/PolygonSimulation.lean",
-          "line": 299
+          "line": 297
         },
         {
           "name": "QuantumProgram.commutingCircuit_exact",
           "path": "FQFP/QuantumProgram/Circuit/PolygonSimulation.lean",
-          "line": 234
+          "line": 232
         }
       ],
       "dependency": "Half-radius Theorem 2, unitary telescoping, interval and precision rounding, and commuting exponentials."
@@ -202,7 +215,7 @@
         {
           "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
           "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
-          "line": 115
+          "line": 124
         }
       ],
       "dependency": "Local commutator growth, pair-commutator count, circuit subdivision, and semantics of parallel disjoint gates."
@@ -229,17 +242,17 @@
         {
           "name": "TrotterError.errorType_additive",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 570
+          "line": 571
         },
         {
           "name": "TrotterError.errorType_multiplicative",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 611
+          "line": 602
         },
         {
           "name": "TrotterError.errorType_exponentiated",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 593
+          "line": 584
         }
       ],
       "dependency": "Product differentiation, Duhamel’s formula, Dyson evolution and the interaction picture."
@@ -320,22 +333,22 @@
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 347
+          "line": 396
         },
         {
           "name": "TrotterError.multiplicative_error_bound_comm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 564
+          "line": 523
         },
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 453
+          "line": 437
         },
         {
           "name": "TrotterError.multiplicative_error_bound_comm_scaling_of_skewAdjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 689
+          "line": 580
         }
       ],
       "dependency": "Error representation, finite conjugation, lower-order cancellation, ordered commutator counting, and residual integration."
@@ -362,12 +375,12 @@
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling_pow",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 737
+          "line": 628
         },
         {
           "name": "TrotterError.trotter_error_le_of_comm_scaling_ceil_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 781
+          "line": 663
         }
       ],
       "dependency": "Skew-adjoint single-step estimate, telescoping over contractions, exponential splitting, and ceiling arithmetic."
@@ -390,12 +403,12 @@
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 251
+          "line": 253
         },
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling_of_skew_adjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 420
+          "line": 393
         }
       ],
       "dependency": "Uniform derivative bounds for the finite product and Taylor’s formula with the local order condition."
@@ -418,7 +431,7 @@
         {
           "name": "TrotterError.trotter_number_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 514
+          "line": 492
         }
       ],
       "dependency": "The skew-adjoint single-step estimate, exponential splitting, and telescoping over r contractive factors."
@@ -441,7 +454,7 @@
         {
           "name": "TrotterError.firstOrder_bound",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 211
+          "line": 212
         }
       ],
       "dependency": "Binary Duhamel estimate plus the inductive split of the ordered product."
@@ -468,12 +481,12 @@
         {
           "name": "TrotterError.secondOrder_bound",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 587
+          "line": 489
         },
         {
           "name": "TrotterError.secondOrder_twoTerm",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 496
+          "line": 417
         }
       ],
       "dependency": "Symmetric two-generator Duhamel estimate and telescoping over suffixes."
@@ -504,7 +517,7 @@
         {
           "name": "TrotterError.suzuki_eq_eval",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Basic.lean",
-          "line": 352
+          "line": 290
         },
         {
           "name": "TrotterError.suzukiData_succ_eval",
@@ -530,8 +543,8 @@
         }
       ],
       "assumptions": "Finite generator family; positive k; the proof uses the symmetry and the odd-degree scaling identity.",
-      "status": "partial",
-      "progress": "The audited commit proves the Strang case and has the recursive evaluator. The working tree adds the arbitrary-order coefficient and IsOrderOf proofs.",
+      "status": "formalized",
+      "progress": "Lean proves coefficient agreement through order 2k and the equivalent IsOrderOf statement for every positive k.",
       "lean": [
         {
           "name": "TrotterError.isOrderOf_suzuki2Data",
@@ -541,33 +554,30 @@
         {
           "name": "TrotterError.expListTerm_suzukiData",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/Order.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 95
         },
         {
           "name": "TrotterError.isOrderOf_suzukiData",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/Order.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 128
         }
       ],
-      "dependency": "Formal power series, the scaled odd-degree defect, and parity of the palindromic logarithm are the working-tree proof route.",
-      "remaining": "Record the arbitrary-order proof at a repository commit."
+      "dependency": "Formal power series, the scaled odd-degree defect, and parity of the palindromic logarithm."
     },
     {
       "id": "suzuki-stage-bridge",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Staged order-four certificate",
-      "summary": "The eleven-factor Suzuki step for two generators has fourth-order local accuracy and admits a ten-stage representation.",
+      "summary": "The eleven-factor binary Suzuki step has fourth-order local accuracy and agrees with the staged fourth-order operator formula.",
       "sources": [
         {
           "paper": "2611.27359v1",
           "location": "§2.3 and Eq. (3.2)"
         }
       ],
-      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure.",
-      "status": "partial",
-      "progress": "The signed local Taylor expansion and the staged recursion are verified separately in FQFP. The paper names SuzukiStageBridge.lean in its supplementary source.",
+      "assumptions": "Two generators and the canonical Suzuki coefficient. The bridge is proved for finite-dimensional complex operators. The local expansion applies in the indicated complete normed algebra.",
+      "status": "formalized",
+      "progress": "The public path identity proves equality with the staged formula for any list of relabelings, including a single unrelabelled step. The fourth-order accuracy follows from the arbitrary-order certificate.",
       "lean": [
         {
           "name": "FQFP.BCH.isLittleO_fiveStageStrangProduct_sub_exp_sub_quintic",
@@ -578,10 +588,24 @@
           "name": "TrotterError.suzukiData_succ_eval",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Basic.lean",
           "line": 310
+        },
+        {
+          "name": "Qudit.expListProduct_fiveStageStrangPath_eq_suzuki",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 102
+        },
+        {
+          "name": "Qudit.length_fiveStageStrangPath",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 75
+        },
+        {
+          "name": "TrotterError.isOrderOf_suzukiData",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/Order.lean",
+          "line": 128
         }
       ],
-      "dependency": "Local Taylor expansion gives fourth-order accuracy of the eleven-factor expression.",
-      "remaining": "A commit-pinned FQFP declaration matching the paper’s binary stage bridge has yet to be verified."
+      "dependency": "The bridge expands the five Strang blocks, combines adjacent exponentials of the same generator, and identifies the canonical coefficients."
     },
     {
       "id": "suzuki-commutator",
@@ -605,7 +629,7 @@
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 453
+          "line": 437
         },
         {
           "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint",
@@ -884,27 +908,26 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Lemma 1, §2"
+          "location": "Lemma 1, §2",
+          "anchor": "#S2"
         }
       ],
       "assumptions": "Finite-dimensional unitary channels, nonnegative weights summing to one, and uniform branch and mean operator bounds.",
-      "status": "unverified",
-      "progress": "Lean checked the single-step and repeated inequalities in the working tree. The audited commit has no corresponding declaration.",
+      "status": "formalized",
+      "progress": "Lean proves a² + 2b for the mixed channel together with the repeated bound r(a² + 2b).",
       "lean": [
         {
           "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_sub_le",
           "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 171
         },
         {
           "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_pow_sub_pow_le",
           "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 185
         }
       ],
-      "dependency": "Trace-norm amplification and expansion of the mixed channel; see the dependency audit for the working-tree check."
+      "dependency": "The proof expands the mixed conjugations, estimates each term after tensoring with an identity, and telescopes channel powers."
     },
     {
       "id": "random-first",
@@ -914,21 +937,26 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Theorem 1, Eqs. (19)–(20)"
+          "location": "Theorem 1, Eqs. (19)–(20)",
+          "anchor": "#S2.E20"
+        },
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix C, Eqs. (30)–(31), half-diamond restatement",
+          "anchor": "#A3.E30"
         }
       ],
       "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. A fair forward/reverse choice per segment.",
-      "status": "unverified",
-      "progress": "Lean checked the full two-term bound in the working tree. The audited commit has no corresponding declaration.",
+      "status": "formalized",
+      "progress": "The Hamiltonian specialization proves the full two-term bound with explicit constants.",
       "lean": [
         {
           "name": "Qudit.diamondNorm_randomizedLieTrotter_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedLieTrotter.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 143
         }
       ],
-      "dependency": "Quadratic reversal cancellation, exponential tails, and the mixing inequality; see the working-tree audit."
+      "dependency": "Quadratic cancellation under reversal, exponential tails, the mixing inequality, and channel composition."
     },
     {
       "id": "random-distinct",
@@ -938,24 +966,23 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Lemma 2, Eqs. (23)–(24); Corollary 1, §3"
+          "location": "Lemma 2, Eqs. (23)–(24); Corollary 1, §3",
+          "anchor": "#S3.E23"
         }
       ],
       "assumptions": "Equal coefficients within each stage; real stage weights; uniform shared permutation; pairwise distinct word labels. Suzuki stage weights sum to one.",
-      "status": "unverified",
-      "progress": "Lean checked the coefficient theorem and its Suzuki specialization in the working tree.",
+      "status": "formalized",
+      "progress": "Lean proves the general distinct-label coefficient identity and specializes it to recursive Suzuki data.",
       "lean": [
         {
           "name": "TrotterError.ProductFormulaData.coeff_permutationAverage_wordTerm",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/PermutationCoefficients.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 82
         },
         {
           "name": "TrotterError.coeff_permutationAverage_suzukiData",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/PermutationCoefficients.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 148
         }
       ],
       "dependency": "The proof counts distinct-label word coefficients via their multiplicities and permutation symmetry."
@@ -968,24 +995,23 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Lemma 3; Eqs. (51)–(52)"
+          "location": "Lemma 3; Eqs. (51)–(52)",
+          "anchor": "#S4.E52"
         }
       ],
       "assumptions": "Positive Suzuki half-order k; finite family of size L; common generator-norm bound, and one shared permutation per segment.",
-      "status": "unverified",
-      "progress": "Lean checked the termwise collision bound and its summed operator estimate in the working tree.",
+      "status": "formalized",
+      "progress": "Lean proves the collision bound coefficient by coefficient and sums it into the mean operator estimate.",
       "lean": [
         {
           "name": "TrotterError.norm_suzukiMeanTerm_sub_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 107
         },
         {
           "name": "TrotterError.norm_suzukiOperatorMean_sub_exp_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 202
         }
       ],
       "dependency": "Distinct-word cancellation, upper bound for repeated labels, order 2k, and the exponential tail."
@@ -998,18 +1024,23 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Theorem 2, Eqs. (46)–(47)"
+          "location": "Theorem 2, Eqs. (46)–(47)",
+          "anchor": "#S4.E47"
+        },
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix C, Eqs. (32)–(33), half-diamond restatement",
+          "anchor": "#A3.E32"
         }
       ],
       "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. k ≥ 1, and all stages within a segment share its uniformly sampled permutation.",
-      "status": "unverified",
-      "progress": "Lean checked the full two-term endpoint in the working tree. Its source is pending a commit permalink.",
+      "status": "formalized",
+      "progress": "Lean proves the two-term diamond-norm bound, with independent uniform permutations between slices.",
       "lean": [
         {
           "name": "Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedSuzuki.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 121
         }
       ],
       "dependency": "Arbitrary Suzuki order, averaged coefficient cancellation and tail, mixing inequality, and channel composition."
@@ -1022,14 +1053,31 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "§2 following Eq. (20)"
+          "location": "§2 following Eq. (20)",
+          "anchor": "#S2.E20"
+        },
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix C following Eq. (31), exact segment cost",
+          "anchor": "#A3.E31"
         }
       ],
-      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. Fixed uniform norm bound; positive tolerance; cost counts native term exponentials.",
-      "status": "not-formalized",
-      "progress": "The repository’s randomized-product-formula roadmap leaves tolerance selection and path cost as milestone M6.",
-      "lean": [],
-      "remaining": "Prove a sufficient integer choice and attach a per-path gate count to the randomized circuit."
+      "assumptions": "Finite-dimensional complex system, finitely many skew-adjoint generators with norm ≤ Λ, real t, and ε > 0. Costs count native exponentials. The rate fixes Λ and assumes |t|L ≥ 1 and ε ≤ 1.",
+      "status": "formalized",
+      "progress": "An explicit integer segment count attains full diamond-norm error at most ε and each sampled path has exactly rL exponentials. Lean also bounds the gate rate.",
+      "lean": [
+        {
+          "name": "Qudit.randomizedLieTrotter_precision_and_cost",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 142
+        },
+        {
+          "name": "Qudit.lieTrotterPath_length_le_rate",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 225
+        }
+      ],
+      "dependency": "The segment selector bounds both terms of the mixed channel error. The path length follows by counting the generators in each slice."
     },
     {
       "id": "random-cost",
@@ -1039,14 +1087,679 @@
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "§5, Eqs. (55)–(57)"
+          "location": "§5, Eqs. (55)–(57)",
+          "anchor": "#S5.E55"
         }
       ],
-      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. Fixed k and bounded Λ; large-parameter regime r > tL; positive tolerance.",
-      "status": "not-formalized",
-      "progress": "The local roadmap identifies this as project milestone M6.",
-      "lean": [],
-      "remaining": "Discharge the precision threshold and prove the executable path cost and asymptotic corollary."
+      "assumptions": "Finite-dimensional complex system, finitely many skew-adjoint generators with norm ≤ Λ, positive half-order k, real t, and ε > 0. The rate fixes k and Λ and assumes |t|L ≥ 1 and ε ≤ 1.",
+      "status": "formalized",
+      "progress": "The integer selector attains full diamond-norm error at most ε with exactly r·2·5^(k−1)L native exponentials per path. The path bound has both rates from Eq. (57).",
+      "lean": [
+        {
+          "name": "Qudit.randomizedSuzuki_precision_and_cost",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 156
+        },
+        {
+          "name": "Qudit.randomizedSuzukiPath_length_le_rate",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 237
+        }
+      ],
+      "dependency": "Explicit step selection bounds both terms of Theorem 2. Staged-list length gives the gate count, which converts the segment rate into the gate rate."
+    },
+    {
+      "id": "deterministic-suzuki-cost",
+      "formula": "Recursive Suzuki S₂ₖ",
+      "conclusion": "Deterministic tolerance and native gate count",
+      "summary": "An explicit segment count attains the target diamond-norm accuracy with the deterministic Suzuki gate rate.",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "§5, Eqs. (58)–(61)",
+          "anchor": "#S5.E58"
+        },
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix C, Eqs. (32)–(33), deterministic comparison",
+          "anchor": "#A3.E32"
+        }
+      ],
+      "assumptions": "Finite-dimensional complex system, finitely many skew-adjoint generators with norm ≤ Λ, positive half-order k, real t, and ε > 0. The rate fixes k and Λ and assumes |t|L ≥ 1 and ε ≤ 1.",
+      "status": "formalized",
+      "progress": "Lean proves the exact staged exponential count and its fixed-order upper bound.",
+      "lean": [
+        {
+          "name": "Qudit.deterministicSuzuki_precision_and_cost",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 202
+        },
+        {
+          "name": "Qudit.deterministicSuzukiPath_length_le_rate",
+          "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
+          "line": 252
+        }
+      ],
+      "dependency": "Suzuki order gives a single-step exponential tail. Channel telescoping and staged-list length give precision and cost."
+    },
+    {
+      "id": "qdrift-paths",
+      "formula": "qDRIFT",
+      "conclusion": "Sampling law and averaged channel",
+      "summary": "Each path is sampled with the product of its label probabilities and forgetting the sampled path yields the corresponding averaged unitary channel.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Eqs. (5)–(7), (12)",
+          "anchor": "#S0.E5"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. For a nontrivial step λ > 0 and the label probabilities are hⱼ/λ.",
+      "status": "formalized",
+      "progress": "Lean expands one step and the N-fold iterate, including the empty path.",
+      "lean": [
+        {
+          "name": "Qudit.toSuperoperator_qDriftStep",
+          "path": "FQFP/CQM/Qudit/Channel/QDrift.lean",
+          "line": 37
+        },
+        {
+          "name": "Qudit.toSuperoperator_qDriftStep_pow",
+          "path": "FQFP/CQM/Qudit/Channel/QDrift.lean",
+          "line": 45
+        }
+      ],
+      "dependency": "Distributing finite mixtures under channel composition yields the product weights and the time-ordered unitary."
+    },
+    {
+      "id": "qdrift-one-step",
+      "formula": "qDRIFT",
+      "conclusion": "Single-step half-diamond error",
+      "summary": "For step time s, the half-diamond error is at most 2(λs)², which also implies the paper’s exponential-tail bound.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Eq. (10); Appendix B, Eqs. (25)–(28)",
+          "anchor": "#A2.E28"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Assume λ > 0. The paper’s opposite evolution sign corresponds to negating time.",
+      "status": "formalized",
+      "progress": "The bound has no exponential factor and holds for real s.",
+      "lean": [
+        {
+          "name": "Qudit.half_diamondNorm_qDriftStep_sub_le",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 145
+        },
+        {
+          "name": "Qudit.half_diamondNorm_qDriftStep_sub_le_exp",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 161
+        }
+      ],
+      "dependency": "The time-integral conjugation remainder is bounded in trace norm after adjoining a reference system. The mixture cancels the linear term."
+    },
+    {
+      "id": "qdrift-repeated",
+      "formula": "qDRIFT",
+      "conclusion": "Repeated half-diamond error",
+      "summary": "N independent qDRIFT steps have half-diamond error at most 2(λt)²/N.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Eq. (11); Appendix B, Eq. (29)",
+          "anchor": "#A2.E29"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Assume λ > 0 and N ≥ 1.",
+      "status": "formalized",
+      "progress": "Lean proves the exponential-free inequality and the displayed exponential version from the paper.",
+      "lean": [
+        {
+          "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 152
+        },
+        {
+          "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le_exp",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 169
+        }
+      ],
+      "dependency": "Channel contraction gives the telescoping bound, and the ideal fractional-time channel iterates to the full-time target."
+    },
+    {
+      "id": "qdrift-measurement",
+      "formula": "qDRIFT",
+      "conclusion": "Trace distance and measurement probabilities",
+      "summary": "The average output’s trace distance and its POVM event-probability error are bounded by the repeated qDRIFT error budget.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix A, Eqs. (15)–(16); discussion after Eq. (12)",
+          "anchor": "#A1.E15"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Assume λ > 0, N ≥ 1 and a normalized input density. The event bound uses a finite POVM.",
+      "status": "formalized",
+      "progress": "Lean proves the trace-distance bound and the bound for any finite outcome event.",
+      "lean": [
+        {
+          "name": "Qudit.traceDistance_qDriftStep_iterate_le",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 177
+        },
+        {
+          "name": "Qudit.abs_sum_probability_qDriftStep_iterate_sub_le",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 187
+        }
+      ],
+      "dependency": "The amplified trace-norm inequality specializes to densities. An event effect lies between zero and the identity."
+    },
+    {
+      "id": "qdrift-cost",
+      "formula": "qDRIFT",
+      "conclusion": "Integer compiler with a tolerance guarantee",
+      "summary": "The compiler selects ⌈2(λt)²/ε⌉ draws, attaining half-diamond error at most ε with one native exponential per draw on every path.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Figure 1; Eq. (11) and following discussion",
+          "anchor": "#S0.F1"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Require ε > 0. The compiler uses the identity and an empty path when λt = 0.",
+      "status": "formalized",
+      "progress": "Lean certifies the code’s weighted path mixture and exact path length as well as the error.",
+      "lean": [
+        {
+          "name": "QuantumProgram.qDrift_precision_and_cost",
+          "path": "FQFP/QuantumProgram/Circuit/QDrift.lean",
+          "line": 57
+        }
+      ],
+      "dependency": "The stronger repeated error bound certifies the ceiling. The circuit’s denotation identifies its gate lists with the random-unitary paths."
+    },
+    {
+      "id": "qdrift-gate-rates",
+      "formula": "qDRIFT",
+      "conclusion": "Quadratic and linear term-count regimes",
+      "summary": "The gate bound is quadratic in the term count L in the worst case and linear when λ ≤ Λ√L.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Table 1; Asymptotics comparison",
+          "anchor": "#S0.T1"
+        }
+      ],
+      "assumptions": "Positive tolerance with (λt)²/ε ≥ 1. In the quadratic regime hⱼ ≤ Λ. In the linear regime λ ≤ Λ√L.",
+      "status": "formalized",
+      "progress": "Both upper bounds use the constant 3 and retain (Λt)²/ε.",
+      "lean": [
+        {
+          "name": "Qudit.qDriftSteps_le_card_sq_rate",
+          "path": "FQFP/CQM/Qudit/Error/QDriftCost.lean",
+          "line": 69
+        },
+        {
+          "name": "Qudit.qDriftSteps_le_card_rate",
+          "path": "FQFP/CQM/Qudit/Error/QDriftCost.lean",
+          "line": 82
+        }
+      ],
+      "dependency": "Bound the ceiling by 2(λt)²/ε + 1 and substitute the corresponding inequality for λ."
+    },
+    {
+      "id": "qdrift-controlled",
+      "formula": "Controlled qDRIFT",
+      "conclusion": "Controlled accuracy at the same native cost",
+      "summary": "Controlled evolution attains the same half-diamond precision with the original number of controlled native exponentials.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix D, Eq. (43)",
+          "anchor": "#A4.E43"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Require ε > 0 and a two-level control register.",
+      "status": "formalized",
+      "progress": "Lean proves both the controlled path semantics and the resulting precision and gate count.",
+      "lean": [
+        {
+          "name": "QuantumProgram.controlledQDrift_precision_and_cost",
+          "path": "FQFP/QuantumProgram/Circuit/ControlledQDrift.lean",
+          "line": 40
+        }
+      ],
+      "dependency": "Projection onto the active control block preserves linear combinations and the norm bound, letting the same compiler certify the controlled evolution."
+    },
+    {
+      "id": "qdrift-half-angle",
+      "formula": "Controlled qDRIFT",
+      "conclusion": "Four-gate realization with exact counts",
+      "summary": "Each controlled rotation can be realized by two half-angle target rotations and two controlled auxiliary gates while preserving the original error bound.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Figure 3(ii); Appendix D following Eq. (43)",
+          "anchor": "#A3.F3"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Require ε > 0 and a unitary Qⱼ whose conjugation changes Kⱼ to −Kⱼ for each term.",
+      "status": "formalized",
+      "progress": "Lean equates the path operators and counts 2N target rotations and 2N controlled auxiliary gates separately.",
+      "lean": [
+        {
+          "name": "QuantumProgram.denote_qDriftHalfAngleGates",
+          "path": "FQFP/QuantumProgram/Circuit/ControlledQDrift.lean",
+          "line": 84
+        },
+        {
+          "name": "QuantumProgram.qDriftHalfAngleGates_counts",
+          "path": "FQFP/QuantumProgram/Circuit/ControlledQDrift.lean",
+          "line": 72
+        },
+        {
+          "name": "QuantumProgram.half_diamondNorm_qDriftHalfAngleGates_sub_le",
+          "path": "FQFP/QuantumProgram/Circuit/ControlledQDrift.lean",
+          "line": 98
+        }
+      ],
+      "dependency": "A control-block calculation proves the four-gate identity. Substitution preserves the averaged path channel."
+    },
+    {
+      "id": "qdrift-phase-budget",
+      "formula": "qDRIFT phase estimation",
+      "conclusion": "Optimal stage tolerances and integer path costs",
+      "summary": "Allocating the simulation budget in proportion to 2ʲ minimizes the continuous rotation cost and gives an explicit bound after rounding.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix E.2, Eqs. (48)–(51)",
+          "anchor": "#A5.E48"
+        }
+      ],
+      "assumptions": "Positive total budget and at least one stage. The optimized cost counts target rotations in the half-angle realization.",
+      "status": "formalized",
+      "progress": "Lean proves optimality of the continuous allocation and an integer upper bound for the actual staged paths.",
+      "lean": [
+        {
+          "name": "QuantumProgram.PhaseEstimation.continuousRotations_lower",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Budget.lean",
+          "line": 72
+        },
+        {
+          "name": "QuantumProgram.PhaseEstimation.continuousRotations_allocation",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Budget.lean",
+          "line": 81
+        },
+        {
+          "name": "QuantumProgram.PhaseEstimation.sum_path_rotations",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Budget.lean",
+          "line": 141
+        },
+        {
+          "name": "QuantumProgram.PhaseEstimation.rotations_allocation_le",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Budget.lean",
+          "line": 115
+        }
+      ],
+      "dependency": "Weighted Cauchy–Schwarz, the finite geometric sum, and the two-target-rotation count."
+    },
+    {
+      "id": "qdrift-phase-energy",
+      "formula": "qDRIFT phase estimation",
+      "conclusion": "Single-run energy estimation",
+      "summary": "For an input eigenstate whose phase is separated from the wraparound endpoints, the implemented estimator reports energy within the requested tolerance with probability at least 1−P.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix E, Eqs. (44)–(47), (49)",
+          "anchor": "#A5.E44"
+        }
+      ],
+      "assumptions": "Finite Hermitian family Kⱼ with ‖Kⱼ‖ ≤ 1 and weights hⱼ ≥ 0. The total strength is λ = ∑ hⱼ. Time t is real. Require λ > 0, positive energy tolerance and failure budget, and a phase farther than the normalized tolerance from 0 and 1.",
+      "status": "formalized",
+      "progress": "Lean formalizes the finite readout, stage error budget, and guarded energy decoding. The result also gives a spectral average of the conditional guarantees.",
+      "lean": [
+        {
+          "name": "QuantumProgram.PhaseEstimation.estimate_energy_success",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Estimator.lean",
+          "line": 220
+        },
+        {
+          "name": "QuantumProgram.PhaseEstimation.spectral_energy_success",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Estimator.lean",
+          "line": 266
+        }
+      ],
+      "dependency": "The inverse Fourier readout gives the ideal tail bound. Stage replacement controls the simulated measurement, and the guard permits real-energy decoding."
+    },
+    {
+      "id": "qdrift-phase-cost",
+      "formula": "qDRIFT phase estimation",
+      "conclusion": "Finite rotation bound at a target confidence",
+      "summary": "Sufficient target rotations scale quadratically in inverse energy accuracy and cubically in inverse failure probability, including the integer roundings.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix E.2, Eqs. (52)–(57)",
+          "anchor": "#A5.E57"
+        }
+      ],
+      "assumptions": "Normalized phase tolerance 0 < δ ≤ 1/2 and failure budget 0 < P ≤ 1. Energy tolerance is 2λδ for positive total strength λ.",
+      "status": "formalized",
+      "progress": "Lean proves a uniform finite upper bound with an explicit constant and checks the continuous cost formula before its small-P approximation.",
+      "lean": [
+        {
+          "name": "QuantumProgram.PhaseEstimation.confidence_rotations_le",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Tail.lean",
+          "line": 212
+        },
+        {
+          "name": "QuantumProgram.PhaseEstimation.continuous_phase_model",
+          "path": "FQFP/QuantumProgram/PhaseEstimation/Tail.lean",
+          "line": 204
+        }
+      ],
+      "dependency": "The phase tail determines the integer register size. The proportional allocation and per-stage ceiling bound give the uniform cost."
+    },
+    {
+      "id": "low-energy-commutator",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Projected nested commutator bound",
+      "summary": "The two-sided compression of a depth-q nested commutator has norm at most q!(2kg)^q Δ when each compressed Hamiltonian has energy at most Δ.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S2, Theorem S1; main text Eq. (16)",
+          "anchor": "#S2"
+        }
+      ],
+      "assumptions": "Positive k-local, g-extensive decompositions. A common orthogonal projection with each Hamiltonian’s compression bounded by Δ times that projection, where Δ ≥ 0.",
+      "status": "formalized",
+      "progress": "Lean works with arbitrary orthogonal projections and specializes to the spectral projection of a common dominating Hamiltonian.",
+      "lean": [
+        {
+          "name": "TrotterError.Interaction.norm_mul_nestedComm_mul_le",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyCommutator.lean",
+          "line": 271
+        },
+        {
+          "name": "TrotterError.Interaction.norm_energyProjection_nestedComm_le",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyCommutator.lean",
+          "line": 296
+        }
+      ],
+      "dependency": "Weighted overlap counting bounds local quadratic forms. A phase makes the projected nested commutator self-adjoint for the norm estimate."
+    },
+    {
+      "id": "low-energy-commutator-expectation",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Sum of local commutator expectations",
+      "summary": "On a low-energy unit vector, the sum of absolute expectations of the local nested terms has the same q!(2kg)^q Δ bound.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S2, Corollary S2, Eq. (S23)",
+          "anchor": "#S2.E23"
+        }
+      ],
+      "assumptions": "Positive local decompositions with common k,g bounds, a unit vector, and an energy expectation at most Δ for each input Hamiltonian.",
+      "status": "formalized",
+      "progress": "Lean proves the absolute-value bound before summing, which is the form needed for the group-independent estimate.",
+      "lean": [
+        {
+          "name": "TrotterError.Interaction.sum_norm_inner_nestedComm_le",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyCommutator.lean",
+          "line": 204
+        }
+      ],
+      "dependency": "An induction tracks norm and energy-expectation bounds on overlapping local brackets."
+    },
+    {
+      "id": "low-energy-leakage",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Local excitation across an energy gap",
+      "summary": "The norm of a local operator’s transition from energies ≤ E to energies > F is exponentially suppressed in the gap F−E.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Eq. (17); Supplement S3, Eq. (S41)",
+          "anchor": "#S0.E17"
+        }
+      ],
+      "assumptions": "Finite tensor system with self-adjoint, k-local, g-extensive Hamiltonian, k,g > 0, and a bounded operator supported on a specified site set.",
+      "status": "formalized",
+      "progress": "Lean proves the paper’s exponent (−F + E + 3g|X|)/(4kg) for an operator on X.",
+      "lean": [
+        {
+          "name": "TrotterError.Interaction.norm_energyLeakage_le",
+          "path": "FQFP/CQM/Qudit/Error/EnergyLeakage.lean",
+          "line": 99
+        }
+      ],
+      "dependency": "Imaginary-time commutator bounds control conjugation, and the spectral calculus supplies the opposite energy factors on the two windows."
+    },
+    {
+      "id": "low-energy-defect",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Projected defect expansion",
+      "summary": "The projected one-step error is bounded by the sum of the Taylor remainder, out-of-window leakage, and in-window coefficient terms.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S3, Eqs. (S35)–(S38)",
+          "anchor": "#S3.E38"
+        }
+      ],
+      "assumptions": "Skew-adjoint generators, order p ≥ 1, Taylor truncation m ≥ p, and nested spectral windows E ≤ F.",
+      "status": "formalized",
+      "progress": "Lean retains high-energy output in the error and allows both signs of real time.",
+      "lean": [
+        {
+          "name": "Qudit.productFormulaDefect_expansion",
+          "path": "FQFP/CQM/Qudit/Error/ProjectedDefect.lean",
+          "line": 119
+        },
+        {
+          "name": "Qudit.norm_step_mul_energyProjection_le",
+          "path": "FQFP/CQM/Qudit/Error/ProjectedDefect.lean",
+          "line": 242
+        }
+      ],
+      "dependency": "Duhamel integration of the defect, coefficient cancellation below p, and the split into complementary spectral projections."
+    },
+    {
+      "id": "low-energy-fixed",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Single-step error for a fixed number of groups",
+      "summary": "For fixed group count, the one-sided projected error is bounded by a constant times (g|t|)ᵖF|t| plus the leakage budget, with a logarithmically enlarged cutoff F.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Theorem 1, Eqs. (13)–(15); Supplement S3, Corollary S4",
+          "anchor": "#S3.E54"
+        }
+      ],
+      "assumptions": "Finite tensor system with positive local terms on nonempty supports, locality ≤ k and pooled per-site strength ≤ g. Real stage coefficients have magnitude ≤ 1 and the staged formula has order p ≥ 1. Take N,k,g > 0, E ≥ 0 and δ > 0. If c is the number of stages and Γ the number of groups, require 2cΓkg|t| ≤ e⁻¹.",
+      "status": "formalized",
+      "progress": "Lean proves the fixed-group rate with explicit constants and a sufficient cutoff. The constant may depend on Γ.",
+      "lean": [
+        {
+          "name": "Qudit.lowEnergyStepError_le_fixedGroups",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyStep.lean",
+          "line": 136
+        }
+      ],
+      "dependency": "The projected defect estimate uses the compressed commutator bound, leakage across the enlarged cutoff, and a geometric sum."
+    },
+    {
+      "id": "low-energy-general",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Single-step error uniformly in the group count",
+      "summary": "For arbitrary group count, the one-sided projected error is bounded by a constant times (gm|t|)ᵖF|t| plus the leakage budget, with logarithmic truncation m and enlarged cutoff F.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Theorem 1, Eqs. (13)–(15); Supplement S3, Theorem S3, Eqs. (S25)–(S27)",
+          "anchor": "#S3.E25"
+        }
+      ],
+      "assumptions": "Finite tensor system with positive local terms on nonempty supports, locality ≤ k and pooled per-site strength ≤ g. Real stage coefficients have magnitude ≤ 1 and the staged formula has order p ≥ 1. Take N,k,g > 0, E ≥ 0 and 0 < δ ≤ 1. For c stages require 2cmkg|t| ≤ 1/2.",
+      "status": "formalized",
+      "progress": "Lean proves the estimate with constants independent of Γ and uses strength measured on the pooled local summands.",
+      "lean": [
+        {
+          "name": "Qudit.lowEnergyStepError_le_generalGroups",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyStep.lean",
+          "line": 165
+        }
+      ],
+      "dependency": "A word count by stage multiplicity bounds commutator coefficients uniformly in Γ. Taylor truncation and the leakage estimate then set the cutoff."
+    },
+    {
+      "id": "low-energy-repeated",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Accumulation with an input energy projection",
+      "summary": "The error from r equal steps on inputs of energy at most E is bounded by r times the projected single-step error.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Eq. (19), first inequality",
+          "anchor": "#S0.E19"
+        }
+      ],
+      "assumptions": "Require r ≥ 1, unitary steps, and the input energy projection of the exact Hamiltonian.",
+      "status": "formalized",
+      "progress": "The exact evolution commutes with the projection, so intermediate approximate states may leak out of the input window.",
+      "lean": [
+        {
+          "name": "Qudit.lowEnergySimulationError_le",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergySimulation.lean",
+          "line": 31
+        },
+        {
+          "name": "Qudit.norm_pow_sub_exactEvolution_mul_energyProjection_le",
+          "path": "FQFP/CQM/Qudit/Error/RestrictedEvolution.lean",
+          "line": 49
+        }
+      ],
+      "dependency": "A telescoping sum keeps the projection on the input side and moves it across exact evolution steps."
+    },
+    {
+      "id": "low-energy-step-count",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Integer step selection and logarithmic rates",
+      "summary": "An explicit positive step count attains tolerance ε in both group regimes and gives the paper’s rates in the polynomial parameter regime.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Eq. (21); Supplement S4, Proposition S5, Eqs. (S60)–(S68)",
+          "anchor": "#S4.E60"
+        }
+      ],
+      "assumptions": "Finite tensor system with positive local terms on nonempty supports, locality ≤ k and pooled per-site strength ≤ g. Real stage coefficients have magnitude ≤ 1 and the staged formula has order p ≥ 1. Take N,k,g > 0, E ≥ 0 and 0 < ε ≤ 1. The asymptotic comparison uses E ≤ Ng and a polynomial bound on g|t| in N/ε.",
+      "status": "formalized",
+      "progress": "The finite selector includes rounding. The rate bounds are for Trotter steps, each of which can contain several group exponentials.",
+      "lean": [
+        {
+          "name": "Qudit.lowEnergySimulationError_simulationSteps",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergySimulation.lean",
+          "line": 81
+        },
+        {
+          "name": "TrotterError.stepEnvelope_le_polynomial",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Local/LowEnergyStepCount.lean",
+          "line": 203
+        },
+        {
+          "name": "TrotterError.simulationSteps_le_scaled",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Local/LowEnergyStepCount.lean",
+          "line": 270
+        }
+      ],
+      "dependency": "The integer selector enforces the small-step and error budgets. A polynomial envelope bounds the logarithms in its explicit count."
+    },
+    {
+      "id": "low-energy-product-input",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Accuracy on tensor-product inputs",
+      "summary": "An energy-concentration window and an explicit step selector give full vector error at most ε for a normalized tensor-product input.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S6, Eqs. (S71)–(S73)",
+          "anchor": "#S6.E71"
+        }
+      ],
+      "assumptions": "Finite tensor system with positive local terms on nonempty supports, locality ≤ k and pooled per-site strength ≤ g. Real stage coefficients have magnitude ≤ 1 and the staged formula has order p ≥ 1. Require a normalized product input, positive local norm bound J, bounded support overlap d, and 0 < ε ≤ 1.",
+      "status": "formalized",
+      "progress": "Lean uses the actual term count M and chooses the window E = μ + √(2W log(4/ε)) with W = 128MdJ².",
+      "lean": [
+        {
+          "name": "QuantumProgram.registerProductState_simulation_accuracy",
+          "path": "FQFP/QuantumProgram/Register/LowEnergyProductState.lean",
+          "line": 27
+        }
+      ],
+      "dependency": "Product-state moment counting bounds the spectral tail. The vector estimate combines the projected simulation bound and the square root of that tail."
+    },
+    {
+      "id": "low-energy-product-rate",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Product-input step count at fixed precision",
+      "summary": "For fixed formula, time-strength scale and precision, the sufficient step count grows at most as N^(1/(2p)) when the mean energy-time is O(√N) and the concentration scale times time squared is O(N).",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S6, Eq. (S74), fixed-parameter upper rate",
+          "anchor": "#S6.E74"
+        }
+      ],
+      "assumptions": "Fixed group count and positive order p. The product-state application uses the concentration assumptions of Eqs. (S71)–(S73), with μ|t| ≤ U√N and W|t|² ≤ VN for fixed U,V.",
+      "status": "formalized",
+      "progress": "Lean gives an explicit upper coefficient. The indexed conclusion is the sufficient upper rate at fixed parameters.",
+      "lean": [
+        {
+          "name": "QuantumProgram.productState_fixedSteps_le",
+          "path": "FQFP/QuantumProgram/Register/LowEnergyProductState.lean",
+          "line": 69
+        }
+      ],
+      "dependency": "The concentration-window contribution is bounded by √N and the remaining logarithm is absorbed into the same scale."
+    },
+    {
+      "id": "low-energy-correlated-input",
+      "formula": "Low-energy Trotterization",
+      "conclusion": "Extension to weakly correlated inputs",
+      "summary": "An energy-tail estimate for a weakly correlated input can extend the low-energy simulation guarantee to the full input vector.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Supplement S6, discussion following Eq. (S74)",
+          "anchor": "#S6.E74"
+        }
+      ],
+      "assumptions": "A normalized input vector with a suitable upper tail for its spectral energy distribution and a product formula with the projected error budget.",
+      "status": "partial",
+      "progress": "Lean proves the conversion from a supplied probability tail to full vector error. The register-level concentration theorem covers product inputs.",
+      "lean": [
+        {
+          "name": "Qudit.norm_simulation_apply_le_of_tail",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyState.lean",
+          "line": 111
+        },
+        {
+          "name": "Qudit.norm_simulation_apply_le_of_gaussian",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyState.lean",
+          "line": 135
+        }
+      ],
+      "dependency": "The complementary projection contributes at most twice the square root of the tail probability.",
+      "remaining": "Derive an applicable energy-tail bound in FQFP for a stated weakly correlated class, such as finite-depth local-unitary states."
     }
   ],
   "issues": [
@@ -1064,12 +1777,12 @@
         {
           "name": "TrotterError.ProductFormulaData.eval_zero",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Data.lean",
-          "line": 104
+          "line": 124
         },
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 251
+          "line": 253
         }
       ]
     },
@@ -1097,26 +1810,98 @@
         {
           "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
           "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
-          "line": 115
+          "line": 124
         }
       ]
     },
     {
       "kind": "Paper proof text",
       "title": "The displayed b in the randomized Suzuki proof carries an extra L",
-      "evidence": "Theorem 2’s proof gives the mean-operator bound z^(2k+1)L^(2k)e^y/(2k−1)! in Eq. (52), where z = 2·5^(k−1)Λ|λ| and y = zL. The displayed b after Eq. (53) instead uses (zL)^(2k+1). For L = 2 those two right-hand sides differ by a factor of two. Using Eq. (52) for b recovers the stated Eq. (47). The working-tree calculation follows Eq. (52).",
+      "evidence": "Theorem 2’s proof gives the mean-operator bound z^(2k+1)L^(2k)e^y/(2k−1)! in Eq. (52), where z = 2·5^(k−1)Λ|λ| and y = zL. The displayed b after Eq. (53) instead uses (zL)^(2k+1). For L = 2 those two right-hand sides differ by a factor of two. Using Eq. (52) for b recovers the stated Eq. (47). The pinned Lean calculation follows Eq. (52).",
       "sources": [
         {
           "paper": "1805.08385v2",
-          "location": "Theorem 2, Eqs. (47), (52)–(54)"
+          "location": "Theorem 2, Eqs. (47), (52)–(54)",
+          "anchor": "#S4.E52"
         }
       ],
       "lean": [
         {
           "name": "TrotterError.norm_suzukiOperatorMean_sub_exp_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
-          "worktree": true,
-          "note": "Working-tree candidate · awaiting a commit permalink."
+          "line": 202
+        }
+      ]
+    },
+    {
+      "kind": "Paper proof text",
+      "title": "The qDRIFT ceiling needs a sharper finite-step estimate",
+      "evidence": "The paper’s exponential bound gives 2a²e^(2a/N)/N with a = λ|t|. For a = 1 and ε = 1, the stated ceiling gives N = 2 and that bound is e > 1, so the estimate alone fails to certify the requested tolerance. The Lean proof uses an integral remainder to obtain 2a²/N and certifies the same ceiling.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Eq. (11) and following discussion; Appendix B, Eq. (29)",
+          "anchor": "#S0.E11"
+        }
+      ],
+      "lean": [
+        {
+          "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le",
+          "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
+          "line": 152
+        },
+        {
+          "name": "QuantumProgram.qDrift_precision_and_cost",
+          "path": "FQFP/QuantumProgram/Circuit/QDrift.lean",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "kind": "Paper–Lean assumptions",
+      "title": "Low-energy site strength is measured on the grouped summands",
+      "evidence": "The paper defines g using the original local terms and allows each local term to be split across groups. Lean bounds the sum of norms of the local pieces across all groups. On a single qubit, the positive term diag(1, 1/2) has norm 1. Its positive split into |0⟩⟨0| and (1/2)|1⟩⟨1| gives a sum of norms of 3/2. The pooled strength can therefore increase under a positive split.",
+      "sources": [
+        {
+          "paper": "2504.20746v1",
+          "location": "Eqs. (3)–(5); Supplement S3, Theorem S3",
+          "anchor": "#S0.E3"
+        }
+      ],
+      "lean": [
+        {
+          "name": "Qudit.lowEnergyStepError_le_generalGroups",
+          "path": "FQFP/CQM/Qudit/Error/LowEnergyStep.lean",
+          "line": 165
+        }
+      ]
+    },
+    {
+      "kind": "Paper proof text",
+      "title": "Campbell’s restatement of the randomized error bounds drops L in the exponential tails",
+      "evidence": "For the first-order formula, Childs–Ostrander–Su Eq. (20) has exponential factors with Λ|t|L/r. With t > 0 and L = 2, the factor for the mean term is exp(2Λt/r), while Campbell Eq. (30) uses exp(Λt/r). The same omission occurs in Campbell Eq. (32) when compared with Childs–Ostrander–Su Eq. (47). The Lean Hamiltonian bounds retain L in both cases.",
+      "sources": [
+        {
+          "paper": "1811.08017v2",
+          "location": "Appendix C, Eqs. (30)–(33)",
+          "anchor": "#A3.E30"
+        },
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorems 1–2, Eqs. (20), (47)",
+          "anchor": "#S2.E20"
+        }
+      ],
+      "lean": [
+        {
+          "name": "Qudit.diamondNorm_randomizedLieTrotter_hamiltonian_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomizedLieTrotter.lean",
+          "line": 143
+        },
+        {
+          "name": "Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomizedSuzuki.lean",
+          "line": 121
         }
       ]
     }
