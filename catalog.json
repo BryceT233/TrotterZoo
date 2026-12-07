@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repository": "https://github.com/BryceT233/Categorical-Quantum-Mechanics",
   "commit": "ac027c988b3cdd1fbf74058eba9bf7b43489fa6e",
   "auditDate": "2026-12-03",
@@ -58,7 +58,7 @@
       "id": "polygon-cancellation",
       "formula": "Polygon",
       "conclusion": "Cancellation below degree q",
-      "summaryZh": "交替相乘后，乘积减去单位元所得级数的所有低于 q 次的系数均为零。",
+      "summary": "The alternating polygon product agrees with the identity through degree q − 1.",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -81,7 +81,7 @@
       "id": "polygon-analytic",
       "formula": "Polygon",
       "conclusion": "Analytic cancellation near zero",
-      "summaryZh": "在充分小的复圆盘上，解析多边形积与单位元之差至多为 C|z|^q。",
+      "summary": "On a sufficiently small complex disk, the analytic polygon product differs from the identity by at most C|z|^q.",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -104,7 +104,7 @@
       "id": "polygon-cutoff",
       "formula": "Polygon",
       "conclusion": "Finite Strang sweep cutoff",
-      "summaryZh": "截断无穷 Strang 扫掠并补上尾段后，剩余误差由尾段长度的三次方控制。",
+      "summary": "Truncating the infinite Strang sweep and adding a final tail step gives an error bounded by a constant times the cube of the tail length.",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -132,7 +132,7 @@
       "id": "polygon-unit",
       "formula": "Polygon",
       "conclusion": "Unit-time error and circuit cost",
-      "summaryZh": "同一有限多边形电路同时满足 2q 阶误差界和显式指数门数界。",
+      "summary": "A single finite polygon circuit satisfies both the order-2q error bound and an explicit bound on the number of exponentials.",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -160,7 +160,7 @@
       "id": "polygon-general",
       "formula": "Polygon",
       "conclusion": "General Hamiltonian simulation cost",
-      "summaryZh": "给定正时间和误差容限，构造满足精度的电路并证明定理 1(a) 的门数界。",
+      "summary": "For a given positive evolution time and tolerance, the construction meets the target accuracy within the gate count of Theorem 1(a).",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -188,7 +188,7 @@
       "id": "polygon-local",
       "formula": "Polygon",
       "conclusion": "Local depth and gate count",
-      "summaryZh": "对非空支撑且层内不相交的局域项，证明同一电路的误差、并行深度及原生门数界。",
+      "summary": "For local terms on nonempty supports that are disjoint within each layer, one circuit satisfies the error, parallel depth, and native gate count bounds.",
       "sources": [
         {
           "paper": "2611.37887v1",
@@ -211,7 +211,7 @@
       "id": "error-types",
       "formula": "General staged product",
       "conclusion": "Three error representations",
-      "summaryZh": "同一有序乘积的误差可写成加法积分、乘法误差及时间有序指数三种形式。",
+      "summary": "The same ordered product admits an additive integral, a multiplicative error, and a time-ordered exponential representation.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -248,7 +248,7 @@
       "id": "order-equivalence",
       "formula": "General staged product",
       "conclusion": "Equivalence of local order conditions",
-      "summaryZh": "加法误差、两个误差核及乘法误差在零点附近给出等价的局部阶数条件。",
+      "summary": "Near zero, the additive error, the two error kernels, and the multiplicative error give equivalent local order conditions.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -275,7 +275,7 @@
       "id": "conjugation-expansion",
       "formula": "General staged product",
       "conclusion": "Finite nested-commutator expansion",
-      "summaryZh": "指数乘积的共轭可展开为有限个嵌套交换子项，余项由积分表示。",
+      "summary": "Conjugation by a product of exponentials has a finite nested-commutator expansion with an integral remainder.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -302,7 +302,7 @@
       "id": "commutator-local",
       "formula": "General staged product",
       "conclusion": "Additive and multiplicative commutator scaling",
-      "summaryZh": "单步加法和乘法误差都由全体 p 重嵌套交换子的范数和控制，斜自伴时无指数因子。",
+      "summary": "The sum of norms of all p-fold nested commutators controls both one-step errors, and skew-adjoint generators eliminate the exponential factor.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -344,7 +344,7 @@
       "id": "commutator-global",
       "formula": "General staged product",
       "conclusion": "Repeated error and integer step threshold",
-      "summaryZh": "斜自伴生成元的 r 步误差至多为 Cₚt^{p+1}/r^p，取显式整数阈值即可达到容限。",
+      "summary": "For skew-adjoint generators, the r-step error is at most Cₚt^(p+1)/r^p, and an explicit integer threshold ensures the target tolerance.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -376,7 +376,7 @@
       "id": "one-norm",
       "formula": "General staged product",
       "conclusion": "Single-step 1-norm scaling",
-      "summaryZh": "局部阶数条件将一步误差控制在生成元范数和的 p+1 次量级。",
+      "summary": "The local order condition gives a one-step bound that scales with the (p + 1)-st power of the sum of the generator norms, with an exponential factor in the general case.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -404,7 +404,7 @@
       "id": "one-norm-repeated",
       "formula": "General staged product",
       "conclusion": "Repeated 1-norm error at fixed time",
-      "summaryZh": "固定生成元与演化时间后，斜自伴 p 阶公式的 r 步误差为 O(r⁻ᵖ)。",
+      "summary": "With the generators and evolution time fixed, the r-step error of an order-p formula with skew-adjoint generators is O(r⁻ᵖ).",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -427,7 +427,7 @@
       "id": "lie-first",
       "formula": "Lie–Trotter S₁",
       "conclusion": "Quadratic commutator prefactor",
-      "summaryZh": "一阶公式的单步误差至多为 t²/2 乘各生成元与其后续项之和的交换子范数之和。",
+      "summary": "The one-step error is bounded by t²/2 times the sum of the norms of the commutators between each generator and the sum of its successors.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -450,7 +450,7 @@
       "id": "strang-second",
       "formula": "Strang / Suzuki S₂",
       "conclusion": "Cubic commutator prefactors",
-      "summaryZh": "Strang 单步误差由两组二重交换子范数和控制，系数分别为 t³/12 和 t³/24。",
+      "summary": "Two sums of double-commutator norms bound the one-step Strang error, with prefactors t³/12 and t³/24.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -482,7 +482,7 @@
       "id": "suzuki-recursion",
       "formula": "Recursive Suzuki S₂ₖ",
       "conclusion": "Five-block recursion for the staged formula",
-      "summaryZh": "任意正半阶的递归 Suzuki 公式与 Lean 的分阶段求值一致。",
+      "summary": "For every positive integer k, Lean's staged evaluation agrees with the recursive Suzuki formula S₂ₖ.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -518,7 +518,7 @@
       "id": "suzuki-order",
       "formula": "Recursive Suzuki S₂ₖ",
       "conclusion": "All-orders local accuracy",
-      "summaryZh": "对任意正整数 k，递归 Suzuki 公式与精确指数的系数匹配到 2k 次。",
+      "summary": "For every positive integer k, the recursive Suzuki formula matches the coefficients of the exact exponential through degree 2k.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -558,7 +558,7 @@
       "id": "suzuki-stage-bridge",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Staged order-four certificate",
-      "summaryZh": "二生成元的十一因子 Suzuki 步具有四阶局部精度，并可用十阶段数据表示。",
+      "summary": "The eleven-factor Suzuki step for two generators has fourth-order local accuracy and admits a ten-stage representation.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -587,7 +587,7 @@
       "id": "suzuki-commutator",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Published fifth-order commutator prefactor",
-      "summaryZh": "标准四阶 Suzuki 公式的单步误差由八个带权五次交换子给出的 |h|^5 界控制。",
+      "summary": "The one-step error bound for the standard fourth-order Suzuki formula is |h|^5 times a weighted sum of eight quintic commutator norms.",
       "sources": [
         {
           "paper": "1912.08854v3",
@@ -619,7 +619,7 @@
       "id": "suzuki-quintic-coeff",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Exact quintic Hall polynomial",
-      "summaryZh": "局部误差的五次系数等于论文给出的六项 Hall 基多项式。",
+      "summary": "The quintic coefficient of the local error equals the six-term polynomial in the Hall basis given in the paper.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -647,7 +647,7 @@
       "id": "suzuki-quintic-comparison",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Leading norm versus the Appendix J prefactor",
-      "summaryZh": "标准参数下，带符号五次误差系数的范数至多为 Appendix J 加权交换子系数的八分之一。",
+      "summary": "At the standard Suzuki parameter, the norm of the signed quintic coefficient is at most one eighth of the weighted commutator bound from Appendix J.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -674,7 +674,7 @@
       "id": "suzuki-local",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Sharp local error and seventh-order remainder",
-      "summaryZh": "单步误差由带符号五次项的范数和七次余项控制，归一化误差趋于五次项范数。",
+      "summary": "The norm of the signed quintic term and a seventh-order remainder bound the one-step error, which tends to the quintic coefficient norm when divided by h^5 as h approaches zero from above.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -707,7 +707,7 @@
       "id": "suzuki-septic-coeff",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Exact centered seventh-order coefficient",
-      "summaryZh": "中心化七次项 N₇ 等于七次 BCH 项加上 [G,[G,L₅]]/24，并有显式交换子表达式。",
+      "summary": "The centered coefficient N₇ equals the seventh-degree BCH coefficient plus [G,[G,L₅]]/24 and has an explicit nested-commutator expression.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -735,7 +735,7 @@
       "id": "suzuki-septic-local",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Explicit ninth-order local remainder",
-      "summaryZh": "局部五次与七次项之后的误差由显式九次余项控制，中心化版本保留搬运和非线性项。",
+      "summary": "An explicit ninth-order remainder bounds the local error after the quintic and seventh-degree terms, with transport and nonlinear contributions retained in the centered bound.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -763,7 +763,7 @@
       "id": "centered-propagation",
       "formula": "General staged product",
       "conclusion": "Propagation of a centered local defect",
-      "summaryZh": "对中心化局部缺陷逐步做共轭后求和，其全局余项至多为 rη 加上二次累积项。",
+      "summary": "Summing the step-by-step conjugates of the centered local defect leaves a global remainder bounded by rη plus a quadratic accumulation term.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -786,7 +786,7 @@
       "id": "suzuki-global-refined",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Finite-step interaction-picture enclosure",
-      "summaryZh": "搬运五次与中心化七次缺陷并求和后，全局误差余项在固定时间下为八阶。",
+      "summary": "After summing the transported quintic and centered seventh-degree defects, the global error remainder is eighth order in the step size at fixed time.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -819,7 +819,7 @@
       "id": "suzuki-global-quintic",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Sharp fixed-time leading coefficient",
-      "summaryZh": "固定时间下，r⁴ 倍的全局误差范数趋于 t⁴‖K(t)‖，而 K(t)=0 时误差提升到 O(r⁻⁶)。",
+      "summary": "At fixed time, r⁴ times the global error norm tends to t⁴‖K(t)‖, and the error improves to O(r⁻⁶) when K(t) = 0.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -852,7 +852,7 @@
       "id": "suzuki-cm",
       "formula": "Binary Suzuki S₄",
       "conclusion": "Casas–Murua integral specialization",
-      "summaryZh": "把有限和余项换成 Casas–Murua 积分常数后可收紧全局界，并在给定条件下严格优于累积局部界。",
+      "summary": "Using Casas–Murua integral constants tightens the global bound and, under the stated conditions, gives a strict improvement over the accumulated local bound.",
       "sources": [
         {
           "paper": "2611.27359v1",
@@ -880,7 +880,7 @@
       "id": "random-mixing",
       "formula": "Randomized product formulas",
       "conclusion": "Mixing bound in diamond norm",
-      "summaryZh": "随机酉混合与目标酉信道的 diamond 距离至多为单支误差上界平方加两倍平均算子误差上界。",
+      "summary": "The diamond distance between a random unitary channel and the target channel is bounded by the square of a uniform bound on the branch errors plus twice a bound on the mean operator error.",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -910,7 +910,7 @@
       "id": "random-first",
       "formula": "Randomized Lie–Trotter",
       "conclusion": "Forward/reverse channel error",
-      "summaryZh": "各段独立等概率选择正序或逆序后，全局 diamond 误差的主上界随 r⁻² 衰减。",
+      "summary": "Choosing the forward or reverse order independently and with equal probability on each segment gives a global diamond-norm error bound whose leading term decays as r⁻².",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -934,7 +934,7 @@
       "id": "random-distinct",
       "formula": "Randomized product formulas",
       "conclusion": "Permutation cancellation of distinct-label words",
-      "summaryZh": "对所有标签置换取平均后，互异标签词的系数与相应精确指数一致。",
+      "summary": "Averaging over all label permutations makes the coefficients of words with distinct labels match those in the corresponding exact exponential.",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -964,7 +964,7 @@
       "id": "random-mean-bound",
       "formula": "Randomized Suzuki S₂ₖ",
       "conclusion": "One fewer power of the term count",
-      "summaryZh": "均匀置换平均消去互异标签词，使高阶误差界中项数 L 的幂次少一。",
+      "summary": "Uniform permutation averaging cancels the error contributions from words with distinct labels, reducing the power of the term count L in the higher-order error bound by one.",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -994,7 +994,7 @@
       "id": "random-suzuki",
       "formula": "Randomized Suzuki S₂ₖ",
       "conclusion": "Arbitrary even-order channel error",
-      "summaryZh": "独立重复均匀置换的 2k 阶 Suzuki 信道，得到保留完整常数的两项 diamond 误差界。",
+      "summary": "Repeating the order-2k Suzuki channel with independent uniform permutations gives a two-term diamond-norm error bound with explicit constants.",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -1018,7 +1018,7 @@
       "id": "random-cost-first",
       "formula": "Randomized Lie–Trotter",
       "conclusion": "Tolerance-driven step and gate counts",
-      "summaryZh": "给定容限后选择足够的随机一阶段数，并给出每条采样路径的门数上界。",
+      "summary": "A specified tolerance determines a sufficient segment count for the randomized first-order formula and an upper bound on the gate count along each sampled path.",
       "sources": [
         {
           "paper": "1805.08385v2",
@@ -1035,7 +1035,7 @@
       "id": "random-cost",
       "formula": "Randomized Suzuki S₂ₖ",
       "conclusion": "Tolerance-driven steps and path gate count",
-      "summaryZh": "任意偶数阶随机公式的成本界同时控制达到容限所需段数和每条路径执行的指数门数。",
+      "summary": "For any even order, the cost bound controls both the number of segments needed to meet the tolerance and the number of exponentials executed along each sampled path.",
       "sources": [
         {
           "paper": "1805.08385v2",

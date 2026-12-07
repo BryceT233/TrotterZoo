@@ -1,6 +1,6 @@
 # TrotterZoo
 
-The English index is generated from [catalog.json](catalog.json). Each result has a stable ID, a formula family, one conclusion, a Chinese summary, versioned paper references, key assumptions, a status, and Lean evidence. Multiple references belong in the same `sources` array when they describe the same conclusion. Record documented discrepancies in `issues` and ordinary completion work in the result’s `remaining` field.
+[TrotterZoo](https://brycet233.github.io/TrotterError/) tracks the formalization of product formulas in the FQFP Lean library. The index is generated from [catalog.json](catalog.json). Each result has a stable ID, a formula family, one conclusion, a short English summary, versioned paper references, key assumptions, a status, and Lean evidence. Multiple references belong in the same `sources` array when they describe the same conclusion. Record documented discrepancies in `issues` and ordinary completion work in the result’s `remaining` field.
 
 ## Build and publish
 

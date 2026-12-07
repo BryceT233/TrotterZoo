@@ -48,7 +48,7 @@ async function build() {
   const paperIds = new Set(catalog.papers.map(paper => paper.id));
   const resultIds = new Set();
   for (const result of catalog.results) {
-    if (resultIds.has(result.id) || !statusIds.has(result.status) || !result.summaryZh || !result.sources.length) {
+    if (resultIds.has(result.id) || !statusIds.has(result.status) || !result.summary || !result.sources.length) {
       throw new Error(`Incomplete or duplicate result ${result.id}.`);
     }
     resultIds.add(result.id);

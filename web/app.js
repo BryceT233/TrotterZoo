@@ -95,9 +95,11 @@ async function main() {
     const row = element("tr");
     row.id = result.id;
     const title = element("td");
-    const chinese = element("p", result.summaryZh);
-    chinese.lang = "zh-Hans";
-    title.append(element("p", result.formula, "family"), element("h3", result.conclusion, "result-title"), chinese);
+    title.append(
+      element("p", result.formula, "family"),
+      element("h3", result.conclusion, "result-title"),
+      element("p", result.summary, "result-summary"),
+    );
 
     const sources = element("td");
     sources.dataset.label = "Paper and assumptions";
