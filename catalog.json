@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/BryceT233/Categorical-Quantum-Mechanics",
+  "commit": "ac027c988b3cdd1fbf74058eba9bf7b43489fa6e",
+  "auditDate": "2026-12-03",
+  "scope": "A result-by-result audit of four arXiv versions against FQFP, covering polygon circuits, deterministic Trotter–Suzuki error bounds, and randomized formulas. The first release indexes the main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific complexity results are outside this release’s scope.",
+  "method": "The audit compares each stated conclusion and its hypotheses with the named Lean entry points at the Git commit above. The proof audit records Lean’s transitive axiom checks. The accompanying result notes identify the main proof steps. Working-tree candidates are shown separately in their rows and acquire permanent links when their proofs land at a Git commit.",
+  "statuses": [
+    {
+      "id": "formalized",
+      "label": "Formalized",
+      "description": "The stated scope is proved at the audited commit, with matching hypotheses and conclusion and checked transitive dependencies."
+    },
+    {
+      "id": "partial",
+      "label": "Partial",
+      "description": "There is a verified related result at the commit, with an explicit remaining gap for the stated target."
+    },
+    {
+      "id": "not-formalized",
+      "label": "Not formalized in FQFP",
+      "description": "FQFP’s project roadmap explicitly records this result as unimplemented."
+    },
+    {
+      "id": "unverified",
+      "label": "Pending verification",
+      "description": "A matching declaration has yet to be verified at the audited commit. A working-tree candidate may exist."
+    }
+  ],
+  "papers": [
+    {
+      "id": "2611.37887v1",
+      "title": "Product Formulae with Exponentially Improved Overhead",
+      "authors": "Keisuke Murota, Joshua W. Dai and Bálint Koczor",
+      "url": "https://arxiv.org/html/2611.37887v1"
+    },
+    {
+      "id": "2611.27359v1",
+      "title": "Trotter Error Bounds in Lean 4 with a Cancellation-Aware Analysis of the Fourth-Order Suzuki Formula",
+      "authors": "Bingyu Xia, Jue Xu and Yue Wang",
+      "url": "https://arxiv.org/html/2611.27359v1"
+    },
+    {
+      "id": "1912.08854v3",
+      "title": "A Theory of Trotter Error",
+      "authors": "Andrew M. Childs, Yuan Su, Minh C. Tran, Nathan Wiebe and Shuchen Zhu",
+      "url": "https://arxiv.org/html/1912.08854v3"
+    },
+    {
+      "id": "1805.08385v2",
+      "title": "Faster quantum simulation by randomization",
+      "authors": "Andrew M. Childs, Aaron Ostrander and Yuan Su",
+      "url": "https://arxiv.org/html/1805.08385v2"
+    }
+  ],
+  "results": [
+    {
+      "id": "polygon-cancellation",
+      "formula": "Polygon",
+      "conclusion": "Cancellation below degree q",
+      "summaryZh": "交替相乘后，乘积减去单位元所得级数的所有低于 q 次的系数均为零。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Lemma 1, Eq. (11)"
+        }
+      ],
+      "assumptions": "q ≥ 2; F(0) = 1; squared-sine nodes; coefficients in an associative complex algebra.",
+      "status": "formalized",
+      "progress": "The formal series version covers noncommuting coefficients.",
+      "lean": [
+        {
+          "name": "FQFP.coeff_polygonSeries_sub_one_eq_zero",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Polygon/Cancellation.lean",
+          "line": 78
+        }
+      ],
+      "dependency": "Central rescaling, inverse pairs at the rotated nodes, and polynomial root counting."
+    },
+    {
+      "id": "polygon-analytic",
+      "formula": "Polygon",
+      "conclusion": "Analytic cancellation near zero",
+      "summaryZh": "在充分小的复圆盘上，解析多边形积与单位元之差至多为 C|z|^q。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Proposition 1, Eq. (41), Appendix C.1"
+        }
+      ],
+      "assumptions": "q ≥ 2; F is analytic at zero with F(0) = 1 in a complex Banach algebra.",
+      "status": "formalized",
+      "progress": "Constructs a positive radius and bound, with invertibility at the nodes.",
+      "lean": [
+        {
+          "name": "FQFP.analyticOnNhd_polygonMap_norm_sub_one_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Polygon/Analytic.lean",
+          "line": 169
+        }
+      ],
+      "dependency": "Formal cancellation transferred to Taylor coefficients, then a disk estimate."
+    },
+    {
+      "id": "polygon-cutoff",
+      "formula": "Polygon",
+      "conclusion": "Finite Strang sweep cutoff",
+      "summaryZh": "截断无穷 Strang 扫掠并补上尾段后，剩余误差由尾段长度的三次方控制。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "§IV.2 and Appendix F.2"
+        }
+      ],
+      "assumptions": "Finite family of bounded self-adjoint generators; time-independent Hamiltonian; real-time exponentials available, including negative times. Positive auxiliary step and prescribed polygon cutoff.",
+      "status": "formalized",
+      "progress": "The scheduled cutoff gives a cube of the tolerance times the Strang error constant. A separate estimate bounds the cutoff error using αJ.",
+      "lean": [
+        {
+          "name": "TrotterError.norm_finiteSweep_polygonCutoff_sub_infiniteSweep_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Sweep/Finite.lean",
+          "line": 217
+        },
+        {
+          "name": "TrotterError.norm_finiteSweep_sub_infiniteSweep_le_hamiltonian",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Sweep/Growth.lean",
+          "line": 120
+        }
+      ],
+      "dependency": "Unitary telescoping, the cubic Strang bound, and the cutoff schedule."
+    },
+    {
+      "id": "polygon-unit",
+      "formula": "Polygon",
+      "conclusion": "Unit-time error and circuit cost",
+      "summaryZh": "同一有限多边形电路同时满足 2q 阶误差界和显式指数门数界。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Theorem 2, Eqs. (23)–(24)"
+        }
+      ],
+      "assumptions": "Finite family of bounded self-adjoint generators; time-independent Hamiltonian; real-time exponentials available, including negative times. q ≥ 2, 0 < δ ≤ ρq, and either λ ≤ q^(2/3) or J below the m-dependent threshold.",
+      "status": "formalized",
+      "progress": "The general and half-radius bounds certify the same circuit’s error and exponential count.",
+      "lean": [
+        {
+          "name": "QuantumProgram.polygonCircuit_error_cost",
+          "path": "FQFP/QuantumProgram/Circuit/PolygonError.lean",
+          "line": 265
+        },
+        {
+          "name": "QuantumProgram.polygonCircuit_half_error_cost",
+          "path": "FQFP/QuantumProgram/Circuit/PolygonError.lean",
+          "line": 328
+        }
+      ],
+      "dependency": "Finite cutoff → infinite sweep → comparison evolution → analytic polygon cancellation, with stage counting."
+    },
+    {
+      "id": "polygon-general",
+      "formula": "Polygon",
+      "conclusion": "General Hamiltonian simulation cost",
+      "summaryZh": "给定正时间和误差容限，构造满足精度的电路并证明定理 1(a) 的门数界。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Theorem 1(a), Eq. (21); Appendix G.2"
+        }
+      ],
+      "assumptions": "Finite family of bounded self-adjoint generators; time-independent Hamiltonian; real-time exponentials available, including negative times. t > 0, ε > 0; the polylogarithmic branch uses α > 0.",
+      "status": "formalized",
+      "progress": "Proves the bound with a constant depending only on the generator count and includes a separate exact circuit for α = 0.",
+      "lean": [
+        {
+          "name": "QuantumProgram.polygonSimulationCircuit_error_cost",
+          "path": "FQFP/QuantumProgram/Circuit/PolygonSimulation.lean",
+          "line": 299
+        },
+        {
+          "name": "QuantumProgram.commutingCircuit_exact",
+          "path": "FQFP/QuantumProgram/Circuit/PolygonSimulation.lean",
+          "line": 234
+        }
+      ],
+      "dependency": "Half-radius Theorem 2, unitary telescoping, interval and precision rounding, and commuting exponentials."
+    },
+    {
+      "id": "polygon-local",
+      "formula": "Polygon",
+      "conclusion": "Local depth and gate count",
+      "summaryZh": "对非空支撑且层内不相交的局域项，证明同一电路的误差、并行深度及原生门数界。",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Definition 2; Theorem 1(b), Eq. (22); Appendix G.3"
+        }
+      ],
+      "assumptions": "t ≥ 1, ε > 0; fixed m and k; self-adjoint terms of norm ≤ 1 on nonempty supports of size ≤ k; disjoint supports within each layer.",
+      "status": "formalized",
+      "progress": "The nonempty-support version gives depth at most C(m,k)tℓ²log²ℓ and at most N gates per layer. See Known issues for the empty-support convention.",
+      "lean": [
+        {
+          "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
+          "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
+          "line": 115
+        }
+      ],
+      "dependency": "Local commutator growth, pair-commutator count, circuit subdivision, and semantics of parallel disjoint gates."
+    },
+    {
+      "id": "error-types",
+      "formula": "General staged product",
+      "conclusion": "Three error representations",
+      "summaryZh": "同一有序乘积的误差可写成加法积分、乘法误差及时间有序指数三种形式。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Theorem 8, §3.2 and Appendix A"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "§2.2, Eq. (2.3)"
+        }
+      ],
+      "assumptions": "Finite staged formula and real time in a complete normed algebra.",
+      "status": "formalized",
+      "progress": "All three identities hold for real t.",
+      "lean": [
+        {
+          "name": "TrotterError.errorType_additive",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
+          "line": 570
+        },
+        {
+          "name": "TrotterError.errorType_multiplicative",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
+          "line": 611
+        },
+        {
+          "name": "TrotterError.errorType_exponentiated",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
+          "line": 593
+        }
+      ],
+      "dependency": "Product differentiation, Duhamel’s formula, Dyson evolution and the interaction picture."
+    },
+    {
+      "id": "order-equivalence",
+      "formula": "General staged product",
+      "conclusion": "Equivalence of local order conditions",
+      "summaryZh": "加法误差、两个误差核及乘法误差在零点附近给出等价的局部阶数条件。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Theorem 9, §3.3 and Appendix B"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "§2.2, four local order conditions"
+        }
+      ],
+      "assumptions": "Finite staged formula in a complete normed algebra; estimates are local at t = 0.",
+      "status": "formalized",
+      "progress": "Lean records all four assertions as a single List.TFAE.",
+      "lean": [
+        {
+          "name": "TrotterError.errorOrderCond_iff",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OrderCondition.lean",
+          "line": 167
+        }
+      ],
+      "dependency": "Differentiation and integration of the error representations with Taylor order estimates."
+    },
+    {
+      "id": "conjugation-expansion",
+      "formula": "General staged product",
+      "conclusion": "Finite nested-commutator expansion",
+      "summaryZh": "指数乘积的共轭可展开为有限个嵌套交换子项，余项由积分表示。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Theorem 10, §3.4 and Appendix C"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "§2.1, estimate used in Theorem 2.1"
+        }
+      ],
+      "assumptions": "Finite sequence of generators in a complete normed algebra, with real time.",
+      "status": "formalized",
+      "progress": "The finite expansion keeps the ordered multinomial weights and integral remainder.",
+      "lean": [
+        {
+          "name": "TrotterError.commutatorExpansion_conj",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Commutator/Expansion/Identity.lean",
+          "line": 479
+        }
+      ],
+      "dependency": "One-factor Taylor remainder for exponential conjugation and induction on the sequence."
+    },
+    {
+      "id": "commutator-local",
+      "formula": "General staged product",
+      "conclusion": "Additive and multiplicative commutator scaling",
+      "summaryZh": "单步加法和乘法误差都由全体 p 重嵌套交换子的范数和控制，斜自伴时无指数因子。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Theorem 11, Eqs. (54)–(55)"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "Theorem 2.1 proof, single-step estimate"
+        }
+      ],
+      "assumptions": "Finite ordered stages with signed real coefficients |aᵥⱼ| ≤ 1 and a local order certificate p ≥ 1; at least one stage; t ≥ 0. The exponential-free variants require skew-adjoint generators in a C*-normed algebra.",
+      "status": "formalized",
+      "progress": "The explicit prefactor is 2Υ^(p+1)/(p+1); the arbitrary-generator versions include exp(2tΥΣ‖Hⱼ‖).",
+      "lean": [
+        {
+          "name": "TrotterError.trotter_error_bound_comm_scaling",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 347
+        },
+        {
+          "name": "TrotterError.multiplicative_error_bound_comm_scaling",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 564
+        },
+        {
+          "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 453
+        },
+        {
+          "name": "TrotterError.multiplicative_error_bound_comm_scaling_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 689
+        }
+      ],
+      "dependency": "Error representation, finite conjugation, lower-order cancellation, ordered commutator counting, and residual integration."
+    },
+    {
+      "id": "commutator-global",
+      "formula": "General staged product",
+      "conclusion": "Repeated error and integer step threshold",
+      "summaryZh": "斜自伴生成元的 r 步误差至多为 Cₚt^{p+1}/r^p，取显式整数阈值即可达到容限。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Corollary 12, Eq. (56)"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "Theorem 2.1, Eq. (2.2)"
+        }
+      ],
+      "assumptions": "Finite ordered stages with signed real coefficients |aᵥⱼ| ≤ 1 and a local order certificate p ≥ 1; at least one stage; t ≥ 0. Skew-adjoint generators, positive integer r; ε > 0 for the threshold.",
+      "status": "formalized",
+      "progress": "Both the explicit repeated error bound and max(1, ceil((Cₚt^(p+1)/ε)^(1/p))) suffice.",
+      "lean": [
+        {
+          "name": "TrotterError.trotter_error_bound_comm_scaling_pow",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 737
+        },
+        {
+          "name": "TrotterError.trotter_error_le_of_comm_scaling_ceil_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 781
+        }
+      ],
+      "dependency": "Skew-adjoint single-step estimate, telescoping over contractions, exponential splitting, and ceiling arithmetic."
+    },
+    {
+      "id": "one-norm",
+      "formula": "General staged product",
+      "conclusion": "Single-step 1-norm scaling",
+      "summaryZh": "局部阶数条件将一步误差控制在生成元范数和的 p+1 次量级。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Lemma 6, Eqs. (17)–(18)"
+        }
+      ],
+      "assumptions": "Finite ordered stages with signed real coefficients |aᵥⱼ| ≤ 1 and a local order certificate p ≥ 1; at least one stage; t ≥ 0. The exponential-free version uses skew-adjoint generators.",
+      "status": "formalized",
+      "progress": "The bounds cover both general input and the skew-adjoint specialization.",
+      "lean": [
+        {
+          "name": "TrotterError.trotter_error_bound_one_norm_scaling",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
+          "line": 251
+        },
+        {
+          "name": "TrotterError.trotter_error_bound_one_norm_scaling_of_skew_adjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
+          "line": 420
+        }
+      ],
+      "dependency": "Uniform derivative bounds for the finite product and Taylor’s formula with the local order condition."
+    },
+    {
+      "id": "one-norm-repeated",
+      "formula": "General staged product",
+      "conclusion": "Repeated 1-norm error at fixed time",
+      "summaryZh": "固定生成元与演化时间后，斜自伴 p 阶公式的 r 步误差为 O(r⁻ᵖ)。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Corollary 7, Eq. (20)"
+        }
+      ],
+      "assumptions": "Fixed finite family of skew-adjoint generators; t ≥ 0; |aᵥⱼ| ≤ 1; a local order certificate. The tolerance interpretation uses p ≥ 1.",
+      "status": "formalized",
+      "progress": "The fixed-input asymptotic in r is proved. The pointwise single-step estimate in the preceding result retains the time and generator-norm dependence.",
+      "lean": [
+        {
+          "name": "TrotterError.trotter_number_one_norm_scaling",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
+          "line": 514
+        }
+      ],
+      "dependency": "The skew-adjoint single-step estimate, exponential splitting, and telescoping over r contractive factors."
+    },
+    {
+      "id": "lie-first",
+      "formula": "Lie–Trotter S₁",
+      "conclusion": "Quadratic commutator prefactor",
+      "summaryZh": "一阶公式的单步误差至多为 t²/2 乘各生成元与其后续项之和的交换子范数之和。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Proposition 15, Eq. (145)"
+        }
+      ],
+      "assumptions": "Finite skew-adjoint family in a complete C*-normed algebra; t ≥ 0; paper operators are represented by −iHⱼ.",
+      "status": "formalized",
+      "progress": "The bound retains the grouping by suffix sums.",
+      "lean": [
+        {
+          "name": "TrotterError.firstOrder_bound",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
+          "line": 211
+        }
+      ],
+      "dependency": "Binary Duhamel estimate plus the inductive split of the ordered product."
+    },
+    {
+      "id": "strang-second",
+      "formula": "Strang / Suzuki S₂",
+      "conclusion": "Cubic commutator prefactors",
+      "summaryZh": "Strang 单步误差由两组二重交换子范数和控制，系数分别为 t³/12 和 t³/24。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Proposition 16 and Eqs. (150)–(152)"
+        },
+        {
+          "paper": "2611.37887v1",
+          "location": "§III.1, Strang error scaling"
+        }
+      ],
+      "assumptions": "Finite skew-adjoint family in a complete C*-normed algebra; t ≥ 0.",
+      "status": "formalized",
+      "progress": "Both grouped nested-commutator sums and the two-generator specialization are available.",
+      "lean": [
+        {
+          "name": "TrotterError.secondOrder_bound",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
+          "line": 587
+        },
+        {
+          "name": "TrotterError.secondOrder_twoTerm",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
+          "line": 496
+        }
+      ],
+      "dependency": "Symmetric two-generator Duhamel estimate and telescoping over suffixes."
+    },
+    {
+      "id": "suzuki-recursion",
+      "formula": "Recursive Suzuki S₂ₖ",
+      "conclusion": "Five-block recursion for the staged formula",
+      "summaryZh": "任意正半阶的递归 Suzuki 公式与 Lean 的分阶段求值一致。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Eq. (14)"
+        },
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorem 2, Eq. (46)"
+        },
+        {
+          "paper": "2611.37887v1",
+          "location": "§III.2, Suzuki’s recursion"
+        }
+      ],
+      "assumptions": "Finite generator family; k ≥ 1; real step. Relabeling changes the within-stage order.",
+      "status": "formalized",
+      "progress": "The recursive staged evaluation holds for every positive k.",
+      "lean": [
+        {
+          "name": "TrotterError.suzuki_eq_eval",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Basic.lean",
+          "line": 352
+        },
+        {
+          "name": "TrotterError.suzukiData_succ_eval",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Basic.lean",
+          "line": 310
+        }
+      ],
+      "dependency": "Concatenation and scaling laws for staged data, followed by induction on k."
+    },
+    {
+      "id": "suzuki-order",
+      "formula": "Recursive Suzuki S₂ₖ",
+      "conclusion": "All-orders local accuracy",
+      "summaryZh": "对任意正整数 k，递归 Suzuki 公式与精确指数的系数匹配到 2k 次。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "§2.3, Eq. (14), stated O(t^(2k+1)) accuracy"
+        },
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorem 2 proof, Eq. (49)"
+        }
+      ],
+      "assumptions": "Finite generator family; positive k; the proof uses the symmetry and the odd-degree scaling identity.",
+      "status": "partial",
+      "progress": "The audited commit proves the Strang case and has the recursive evaluator. The working tree adds the arbitrary-order coefficient and IsOrderOf proofs.",
+      "lean": [
+        {
+          "name": "TrotterError.isOrderOf_suzuki2Data",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/LowOrder.lean",
+          "line": 58
+        },
+        {
+          "name": "TrotterError.expListTerm_suzukiData",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/Order.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        },
+        {
+          "name": "TrotterError.isOrderOf_suzukiData",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/Order.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "Formal power series, the scaled odd-degree defect, and parity of the palindromic logarithm are the working-tree proof route.",
+      "remaining": "Record the arbitrary-order proof at a repository commit."
+    },
+    {
+      "id": "suzuki-stage-bridge",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Staged order-four certificate",
+      "summaryZh": "二生成元的十一因子 Suzuki 步具有四阶局部精度，并可用十阶段数据表示。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "§2.3 and Eq. (3.2)"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure.",
+      "status": "partial",
+      "progress": "The signed local Taylor expansion and the staged recursion are verified separately in FQFP. The paper names SuzukiStageBridge.lean in its supplementary source.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.isLittleO_fiveStageStrangProduct_sub_exp_sub_quintic",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalAsymptotics.lean",
+          "line": 60
+        },
+        {
+          "name": "TrotterError.suzukiData_succ_eval",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Basic.lean",
+          "line": 310
+        }
+      ],
+      "dependency": "Local Taylor expansion gives fourth-order accuracy of the eleven-factor expression.",
+      "remaining": "A commit-pinned FQFP declaration matching the paper’s binary stage bridge has yet to be verified."
+    },
+    {
+      "id": "suzuki-commutator",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Published fifth-order commutator prefactor",
+      "summaryZh": "标准四阶 Suzuki 公式的单步误差由八个带权五次交换子给出的 |h|^5 界控制。",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Appendix J, Proposition J.1"
+        },
+        {
+          "paper": "2611.27359v1",
+          "location": "§3.1 and Appendix B.3"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure.",
+      "status": "unverified",
+      "progress": "Located the general staged bound, the signed local estimate, and the explicit Appendix J weights used in the coefficient comparison below. A callable theorem for the exact all-step prefactor has yet to be verified.",
+      "lean": [
+        {
+          "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
+          "line": 453
+        },
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalError.lean",
+          "line": 153
+        }
+      ],
+      "remaining": "Verify the eight weights and their factor ordering against a callable FQFP result."
+    },
+    {
+      "id": "suzuki-quintic-coeff",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Exact quintic Hall polynomial",
+      "summaryZh": "局部误差的五次系数等于论文给出的六项 Hall 基多项式。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Eq. (3.3); Appendix A, Table 4"
+        }
+      ],
+      "assumptions": "Two generators in a real associative algebra; standard Suzuki parameter.",
+      "status": "formalized",
+      "progress": "The Hall and right-nested expressions are proved equal to the actual coefficient.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.suzukiQuinticTerm_eq_hallSum",
+          "path": "FQFP/Algebra/Lie/BCH/SuzukiHallBridge.lean",
+          "line": 127
+        },
+        {
+          "name": "FQFP.BCH.suzukiQuinticTerm_eq_rightSum",
+          "path": "FQFP/Algebra/Lie/BCH/SuzukiHallBridge.lean",
+          "line": 134
+        }
+      ],
+      "dependency": "Exact cubic-field identities and the graded BCH expansion."
+    },
+    {
+      "id": "suzuki-quintic-comparison",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Leading norm versus the Appendix J prefactor",
+      "summaryZh": "标准参数下，带符号五次误差系数的范数至多为 Appendix J 加权交换子系数的八分之一。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "§3.1 and Eq. (B.16)"
+        },
+        {
+          "paper": "1912.08854v3",
+          "location": "Appendix J, Proposition J.1 (reference prefactor)"
+        }
+      ],
+      "assumptions": "Two generators in a real normed algebra; standard Suzuki parameter.",
+      "status": "formalized",
+      "progress": "Lean proves the componentwise rational bound and the resulting one-eighth comparison.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.norm_suzukiQuinticTerm_suzukiP_le_div_eight",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/QuinticBounds.lean",
+          "line": 71
+        }
+      ],
+      "dependency": "Rational enclosures of the cubic parameter, triangle inequality, and componentwise comparison against the eight Appendix J weights."
+    },
+    {
+      "id": "suzuki-local",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Sharp local error and seventh-order remainder",
+      "summaryZh": "单步误差由带符号五次项的范数和七次余项控制，归一化误差趋于五次项范数。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Corollary 3.1, Eq. (3.3); Eqs. (B.10), (C.9)"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure. Real step h; the sharp limit is from h > 0.",
+      "status": "formalized",
+      "progress": "Verified the original and grouped finite-sum constants and the right-hand limit.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalError.lean",
+          "line": 153
+        },
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_grouped_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalError.lean",
+          "line": 161
+        },
+        {
+          "name": "FQFP.BCH.tendsto_inv_pow_mul_norm_fiveStageStrangProduct_sub_exp",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalAsymptotics.lean",
+          "line": 75
+        }
+      ],
+      "dependency": "Analytic Taylor identification of L₅, finite conjugation remainders, and the little-o limit transfer."
+    },
+    {
+      "id": "suzuki-septic-coeff",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Exact centered seventh-order coefficient",
+      "summaryZh": "中心化七次项 N₇ 等于七次 BCH 项加上 [G,[G,L₅]]/24，并有显式交换子表达式。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Eq. (3.6) and Appendix D.1"
+        }
+      ],
+      "assumptions": "Two generators; cubic cancellation relation for the five-block parameter; formal degree-seven expansion.",
+      "status": "formalized",
+      "progress": "The coefficient identity and finite word certificates are checked in Lean.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.suzukiCenteredSepticTerm_eq_bch",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/CenteredSepticJet.lean",
+          "line": 158
+        },
+        {
+          "name": "FQFP.SuzukiSepticCertificate.suzukiCenteredSepticTerm_eq_nestedPolynomialValue",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticDataRelations.lean",
+          "line": 223
+        }
+      ],
+      "dependency": "Formal centered jet, the BCH logarithm jet, and equality of finite coefficient tables."
+    },
+    {
+      "id": "suzuki-septic-local",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Explicit ninth-order local remainder",
+      "summaryZh": "局部五次与七次项之后的误差由显式九次余项控制，中心化版本保留搬运和非线性项。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Eqs. (3.7)–(3.8), (C.9), (D.10)"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure. The centered bound is for h ≥ 0.",
+      "status": "formalized",
+      "progress": "Both local bounds used by the refined finite-sum enclosure are available.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_septic_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticLocalError.lean",
+          "line": 192
+        },
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_centered_sub_septic_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticLocalError.lean",
+          "line": 202
+        }
+      ],
+      "dependency": "Defect coefficient certificates, grouped conjugation remainder, centered transport and integration."
+    },
+    {
+      "id": "centered-propagation",
+      "formula": "General staged product",
+      "conclusion": "Propagation of a centered local defect",
+      "summaryZh": "对中心化局部缺陷逐步做共轭后求和，其全局余项至多为 rη 加上二次累积项。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Proposition 4.1, Eq. (4.2)"
+        }
+      ],
+      "assumptions": "Contractive step and contractive exponential group for all real times; supplied local centered error η and step distance δ.",
+      "status": "formalized",
+      "progress": "The general lemma accepts any candidate one-step defect and any natural step count.",
+      "lean": [
+        {
+          "name": "TrotterError.norm_interactionProduct_sub_sum_conj_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/InteractionPicture.lean",
+          "line": 125
+        }
+      ],
+      "dependency": "Interaction-picture factorization and telescoping the nonlinear product residual."
+    },
+    {
+      "id": "suzuki-global-refined",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Finite-step interaction-picture enclosure",
+      "summaryZh": "搬运五次与中心化七次缺陷并求和后，全局误差余项在固定时间下为八阶。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Theorem 3.2, Eqs. (3.9)–(3.11)"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure. t ≥ 0 and positive r; h = t/r.",
+      "status": "formalized",
+      "progress": "The operator and two-sided scalar bounds use rη₉ + binom(r,2)δ₉². Lean also bounds the fixed-time remainder by O(r⁻⁸).",
+      "lean": [
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_pow_sub_septic_midpoint_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticGlobalError.lean",
+          "line": 134
+        },
+        {
+          "name": "FQFP.BCH.abs_norm_suzukiProduct_pow_error_sub_septic_midpoint_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticGlobalError.lean",
+          "line": 148
+        },
+        {
+          "name": "FQFP.BCH.isBigO_fiveStageStrangProduct_pow_sub_septic_midpoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticGlobalError.lean",
+          "line": 105
+        }
+      ],
+      "dependency": "Centered local septic estimate, exact midpoint conjugation sum, quadratic product bound, and the explicit remainder asymptotics."
+    },
+    {
+      "id": "suzuki-global-quintic",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Sharp fixed-time leading coefficient",
+      "summaryZh": "固定时间下，r⁴ 倍的全局误差范数趋于 t⁴‖K(t)‖，而 K(t)=0 时误差提升到 O(r⁻⁶)。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Theorem 3.3, Eqs. (3.12)–(3.14)"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure. t ≥ 0 and positive r for the finite bound.",
+      "status": "formalized",
+      "progress": "The integral operator estimate, limit, and zero-leading-coefficient improvement are all checked.",
+      "lean": [
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_pow_sub_integral_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/GlobalError.lean",
+          "line": 189
+        },
+        {
+          "name": "FQFP.BCH.tendsto_nat_pow_four_mul_norm_suzukiProduct_pow_sub_exp_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/GlobalError.lean",
+          "line": 204
+        },
+        {
+          "name": "FQFP.BCH.isBigO_suzukiProduct_pow_sub_exp_of_skewAdjoint_of_integral_eq_zero",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/GlobalError.lean",
+          "line": 218
+        }
+      ],
+      "dependency": "Centered quintic propagation, midpoint quadrature, and explicit remainder bound."
+    },
+    {
+      "id": "suzuki-cm",
+      "formula": "Binary Suzuki S₄",
+      "conclusion": "Casas–Murua integral specialization",
+      "summaryZh": "把有限和余项换成 Casas–Murua 积分常数后可收紧全局界，并在给定条件下严格优于累积局部界。",
+      "sources": [
+        {
+          "paper": "2611.27359v1",
+          "location": "Corollaries 4.2–4.3, Eqs. (4.5)–(4.10); Appendix D.3"
+        }
+      ],
+      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure. t > 0, r ≥ 1; strict improvement uses g(t) > 0 and the stated step condition.",
+      "status": "partial",
+      "progress": "FQFP proves general centered propagation and the concrete finite-sum Suzuki enclosure.",
+      "lean": [
+        {
+          "name": "TrotterError.norm_interactionProduct_sub_sum_conj_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/InteractionPicture.lean",
+          "line": 125
+        },
+        {
+          "name": "FQFP.BCH.norm_suzukiProduct_pow_sub_septic_midpoint_le_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/SepticGlobalError.lean",
+          "line": 134
+        }
+      ],
+      "remaining": "Verify a Lean proof of the integral-constant local bounds, their comparison with the finite-sum version, and the strict improvement criterion."
+    },
+    {
+      "id": "random-mixing",
+      "formula": "Randomized product formulas",
+      "conclusion": "Mixing bound in diamond norm",
+      "summaryZh": "随机酉混合与目标酉信道的 diamond 距离至多为单支误差上界平方加两倍平均算子误差上界。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Lemma 1, §2"
+        }
+      ],
+      "assumptions": "Finite-dimensional unitary channels, nonnegative weights summing to one, and uniform branch and mean operator bounds.",
+      "status": "unverified",
+      "progress": "Lean checked the single-step and repeated inequalities in the working tree. The audited commit has no corresponding declaration.",
+      "lean": [
+        {
+          "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_sub_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        },
+        {
+          "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_pow_sub_pow_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "Trace-norm amplification and expansion of the mixed channel; see the dependency audit for the working-tree check."
+    },
+    {
+      "id": "random-first",
+      "formula": "Randomized Lie–Trotter",
+      "conclusion": "Forward/reverse channel error",
+      "summaryZh": "各段独立等概率选择正序或逆序后，全局 diamond 误差的主上界随 r⁻² 衰减。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorem 1, Eqs. (19)–(20)"
+        }
+      ],
+      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. A fair forward/reverse choice per segment.",
+      "status": "unverified",
+      "progress": "Lean checked the full two-term bound in the working tree. The audited commit has no corresponding declaration.",
+      "lean": [
+        {
+          "name": "Qudit.diamondNorm_randomizedLieTrotter_hamiltonian_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomizedLieTrotter.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "Quadratic reversal cancellation, exponential tails, and the mixing inequality; see the working-tree audit."
+    },
+    {
+      "id": "random-distinct",
+      "formula": "Randomized product formulas",
+      "conclusion": "Permutation cancellation of distinct-label words",
+      "summaryZh": "对所有标签置换取平均后，互异标签词的系数与相应精确指数一致。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Lemma 2, Eqs. (23)–(24); Corollary 1, §3"
+        }
+      ],
+      "assumptions": "Equal coefficients within each stage; real stage weights; uniform shared permutation; pairwise distinct word labels. Suzuki stage weights sum to one.",
+      "status": "unverified",
+      "progress": "Lean checked the coefficient theorem and its Suzuki specialization in the working tree.",
+      "lean": [
+        {
+          "name": "TrotterError.ProductFormulaData.coeff_permutationAverage_wordTerm",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/PermutationCoefficients.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        },
+        {
+          "name": "TrotterError.coeff_permutationAverage_suzukiData",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/PermutationCoefficients.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "The proof counts distinct-label word coefficients via their multiplicities and permutation symmetry."
+    },
+    {
+      "id": "random-mean-bound",
+      "formula": "Randomized Suzuki S₂ₖ",
+      "conclusion": "One fewer power of the term count",
+      "summaryZh": "均匀置换平均消去互异标签词，使高阶误差界中项数 L 的幂次少一。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Lemma 3; Eqs. (51)–(52)"
+        }
+      ],
+      "assumptions": "Positive Suzuki half-order k; finite family of size L; common generator-norm bound, and one shared permutation per segment.",
+      "status": "unverified",
+      "progress": "Lean checked the termwise collision bound and its summed operator estimate in the working tree.",
+      "lean": [
+        {
+          "name": "TrotterError.norm_suzukiMeanTerm_sub_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        },
+        {
+          "name": "TrotterError.norm_suzukiOperatorMean_sub_exp_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "Distinct-word cancellation, upper bound for repeated labels, order 2k, and the exponential tail."
+    },
+    {
+      "id": "random-suzuki",
+      "formula": "Randomized Suzuki S₂ₖ",
+      "conclusion": "Arbitrary even-order channel error",
+      "summaryZh": "独立重复均匀置换的 2k 阶 Suzuki 信道，得到保留完整常数的两项 diamond 误差界。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorem 2, Eqs. (46)–(47)"
+        }
+      ],
+      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. k ≥ 1, and all stages within a segment share its uniformly sampled permutation.",
+      "status": "unverified",
+      "progress": "Lean checked the full two-term endpoint in the working tree. Its source is pending a commit permalink.",
+      "lean": [
+        {
+          "name": "Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le",
+          "path": "FQFP/CQM/Qudit/Error/RandomizedSuzuki.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ],
+      "dependency": "Arbitrary Suzuki order, averaged coefficient cancellation and tail, mixing inequality, and channel composition."
+    },
+    {
+      "id": "random-cost-first",
+      "formula": "Randomized Lie–Trotter",
+      "conclusion": "Tolerance-driven step and gate counts",
+      "summaryZh": "给定容限后选择足够的随机一阶段数，并给出每条采样路径的门数上界。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "§2 following Eq. (20)"
+        }
+      ],
+      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. Fixed uniform norm bound; positive tolerance; cost counts native term exponentials.",
+      "status": "not-formalized",
+      "progress": "The repository’s randomized-product-formula roadmap leaves tolerance selection and path cost as milestone M6.",
+      "lean": [],
+      "remaining": "Prove a sufficient integer choice and attach a per-path gate count to the randomized circuit."
+    },
+    {
+      "id": "random-cost",
+      "formula": "Randomized Suzuki S₂ₖ",
+      "conclusion": "Tolerance-driven steps and path gate count",
+      "summaryZh": "任意偶数阶随机公式的成本界同时控制达到容限所需段数和每条路径执行的指数门数。",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "§5, Eqs. (55)–(57)"
+        }
+      ],
+      "assumptions": "Finite-dimensional complex system, finitely many Hermitian terms with norm ≤ Λ, real t, and r ≥ 1. Fixed k and bounded Λ; large-parameter regime r > tL; positive tolerance.",
+      "status": "not-formalized",
+      "progress": "The local roadmap identifies this as project milestone M6.",
+      "lean": [],
+      "remaining": "Discharge the precision threshold and prove the executable path cost and asymptotic corollary."
+    }
+  ],
+  "issues": [
+    {
+      "kind": "Paper proof text",
+      "title": "The Taylor argument must vanish for the error at zero",
+      "evidence": "The proof of Lemma 6 lists S(0), S′(0), …, S⁽ᵖ⁾(0) as zero. Each exponential at t = 0 is the identity, so S(0) = I. For example, take one nonzero scalar generator and the exact one-factor product S(t) = eᵗ. Equation (19) uses the derivatives of the difference S(t) − exp(tH), which do vanish through order p under the local order hypothesis. Lean applies the Taylor remainder to that difference.",
+      "sources": [
+        {
+          "paper": "1912.08854v3",
+          "location": "Proof of Lemma 6, sentence before Eq. (19)"
+        }
+      ],
+      "lean": [
+        {
+          "name": "TrotterError.ProductFormulaData.eval_zero",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Data.lean",
+          "line": 104
+        },
+        {
+          "name": "TrotterError.trotter_error_bound_one_norm_scaling",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
+          "line": 251
+        }
+      ]
+    },
+    {
+      "kind": "Paper–Lean assumptions",
+      "title": "Local polygon gate counts use nonempty supports",
+      "evidence": "Definition 2 describes terms on at most k sites. Lean’s LocalHamiltonianLayer requires one or more sites per term. Pairwise disjointness then yields at most N terms in each layer. If empty supports are allowed, arbitrarily many terms can have the empty support and still satisfy pairwise disjointness. A scalar phase can change the operator-norm error, so the support or phase convention matters.",
+      "sources": [
+        {
+          "paper": "2611.37887v1",
+          "location": "Definition 2; Theorem 1(b), Eq. (22)"
+        }
+      ],
+      "lean": [
+        {
+          "name": "QuantumProgram.LocalHamiltonianLayer",
+          "path": "FQFP/QuantumProgram/Register/HamiltonianLayer.lean",
+          "line": 86
+        },
+        {
+          "name": "QuantumProgram.LocalHamiltonianLayer.support_nonempty",
+          "path": "FQFP/QuantumProgram/Register/HamiltonianLayer.lean",
+          "line": 111
+        },
+        {
+          "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
+          "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "kind": "Paper proof text",
+      "title": "The displayed b in the randomized Suzuki proof carries an extra L",
+      "evidence": "Theorem 2’s proof gives the mean-operator bound z^(2k+1)L^(2k)e^y/(2k−1)! in Eq. (52), where z = 2·5^(k−1)Λ|λ| and y = zL. The displayed b after Eq. (53) instead uses (zL)^(2k+1). For L = 2 those two right-hand sides differ by a factor of two. Using Eq. (52) for b recovers the stated Eq. (47). The working-tree calculation follows Eq. (52).",
+      "sources": [
+        {
+          "paper": "1805.08385v2",
+          "location": "Theorem 2, Eqs. (47), (52)–(54)"
+        }
+      ],
+      "lean": [
+        {
+          "name": "TrotterError.norm_suzukiOperatorMean_sub_exp_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/PermutationError.lean",
+          "worktree": true,
+          "note": "Working-tree candidate · awaiting a commit permalink."
+        }
+      ]
+    }
+  ]
+}

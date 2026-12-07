@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A versioned audit of product-formula formalization in the FQFP Lean library.">
+  <title>TrotterZoo · Product Formula Formalization</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="#top"><span aria-hidden="true">∏</span> TrotterZoo</a>
+      <nav aria-label="On this page">
+        <a href="#results">Results</a>
+        <a href="#papers">Papers</a>
+        <a href="#issues">Known issues</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="top">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="project">FQFP / Lean 4</p>
+        <h1 id="title">Product formula<br>formalization</h1>
+        <p id="scope" class="scope"></p>
+        <div class="snapshot"><span>Audited Git commit</span> <a id="commit"></a><span id="date"></span></div>
+      </div>
+      <div class="hero-side">
+        <div class="formula-display" aria-hidden="true">e<sup>t(A+B)</sup> <em>≈</em> (e<sup>tA/r</sup>e<sup>tB/r</sup>)<sup>r</sup></div>
+        <div id="totals" class="totals"></div>
+      </div>
+    </section>
+
+    <section id="results" class="section" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title">Result index</h2>
+        <p>One row per formula and conclusion. Theorem and equation numbers refer to the listed arXiv versions.</p>
+      </div>
+      <form class="filters" id="filters">
+        <label>Formula<select name="formula"></select></label>
+        <label>Paper<select name="paper"></select></label>
+        <label>Progress<select name="status"></select></label>
+        <button type="reset">Reset</button>
+      </form>
+      <p class="count" id="count" role="status"></p>
+      <div class="table-wrap">
+        <table aria-label="Product formulas and their formalization status">
+          <thead><tr>
+            <th scope="col">Formula and result</th>
+            <th scope="col">Paper and assumptions</th>
+            <th scope="col">Progress</th>
+            <th scope="col">Lean declarations</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden>No results match these filters.</p>
+    </section>
+
+    <section id="papers" class="section" aria-labelledby="papers-title">
+      <div class="section-heading"><h2 id="papers-title">Papers in scope</h2></div>
+      <ul id="paper-list" class="paper-list"></ul>
+    </section>
+
+    <section id="issues" class="section" aria-labelledby="issues-title">
+      <div class="section-heading"><h2 id="issues-title">Known issues</h2></div>
+      <div id="issue-list" class="issue-list"></div>
+    </section>
+
+    <section id="method" class="section" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Audit method</h2></div>
+      <p id="method-note"></p>
+      <dl id="status-guide"></dl>
+      <p><a href="catalog.json">Download the data manifest</a> · <a href="proof-audit.txt">View the Lean dependency audit</a></p>
+    </section>
+  </main>
+  <footer class="frame">TrotterZoo · Foresight Quantum Formalization Projects</footer>
+  <noscript><p class="frame">JavaScript is required for the interactive index. <a href="catalog.json">Open the data manifest.</a></p></noscript>
+</body>
+</html>
