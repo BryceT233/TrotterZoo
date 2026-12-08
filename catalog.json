@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "repository": "https://github.com/BryceT233/Categorical-Quantum-Mechanics",
+  "projectName": "Foresight Quantum Formalization Projects",
+  "repository": "https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects",
   "commit": "c9400f5cdbb70dad47a36856728e31ce4a747b63",
   "auditDate": "2026-12-07",
-  "scope": "An audit of six papers against FQFP. The catalog covers the project’s first Trotter-error formalization, the FQFP authors’ Lean 4 study, polygon product formulas, randomized Trotter–Suzuki and the mixing lemma, qDRIFT and its controlled extensions, and low-energy Trotterization. It indexes main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific resource comparisons are outside the audit.",
+  "scope": "The catalog covers the project’s first Trotter-error formalization, the authors’ Lean 4 study, polygon product formulas, randomized Trotter–Suzuki and the mixing lemma, qDRIFT and its controlled extensions, and low-energy Trotterization. It indexes main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific resource comparisons are outside the audit.",
   "method": "The audit compares each indexed conclusion and its hypotheses with the named Lean declarations at the linked Git commit. The proof audit records Lean’s transitive axiom checks. The notes in each row identify the main proof steps and explain any difference in scope.",
   "statuses": [
     {

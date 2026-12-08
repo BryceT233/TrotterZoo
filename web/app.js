@@ -23,7 +23,12 @@ async function main() {
   const data = await response.json();
   const byId = Object.fromEntries(data.papers.map(paper => [paper.id, paper]));
   const byStatus = Object.fromEntries(data.statuses.map(status => [status.id, status]));
-  document.querySelector("#scope").textContent = data.scope;
+  document.querySelector("#scope").append(
+    `An audit of ${data.papers.length} papers against `,
+    link(data.projectName, data.repository),
+    " (FQFP). ",
+    data.scope,
+  );
   document.querySelector("#method-note").textContent = data.method;
   const commit = document.querySelector("#commit");
   commit.textContent = data.commit;
