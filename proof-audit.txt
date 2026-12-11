@@ -1,4 +1,4 @@
-FQFP Git commit c9400f5cdbb70dad47a36856728e31ce4a747b63
+FQFP Git commit 24c84643eea2715ffca2a602d8b79f77f933dfac
 FQFP.coeff_polygonSeries_sub_one_eq_zero.{u_1} {A : Type u_1} [Ring A] [Algebra ℂ A] {q : ℕ} (hq : 2 ≤ q)
   (F : (PowerSeries A)ˣ) (hF : PowerSeries.constantCoeff ↑F = 1) {n : ℕ} (hnq : n < q) :
   (PowerSeries.coeff n) (↑(FQFP.polygonSeries q F) - 1) = 0
@@ -247,13 +247,23 @@ Qudit.expListProduct_fiveStageStrangPath_eq_suzuki {H : Qudit} {r : ℕ} (A : Fi
 Qudit.length_fiveStageStrangPath {H : Qudit} {r : ℕ} (A : Fin 2 → H.Operator) (p : ℝ) (σ : Fin r → Equiv.Perm (Fin 2)) :
   (Qudit.fiveStageStrangPath A p σ).length = r * 11
 'Qudit.length_fiveStageStrangPath' depends on axioms: [propext, Classical.choice, Quot.sound]
-FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℚ A]
+FQFP.BCH.norm_suzukiProduct_sub_exp_le_weighted_of_skewAdjoint.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℚ A]
   [CompleteSpace A] [StarRing A] [CStarRing A] [StarModule ℝ A] (a b : A) (ha : star a = -a) (hb : star b = -b)
   (h : ℝ) :
   ‖FQFP.BCH.fiveStageStrangProduct a b FQFP.BCH.suzukiP h - NormedSpace.exp (h • (a + b))‖ ≤
-    |h| ^ 5 * ‖FQFP.BCH.suzukiQuinticTerm a b FQFP.BCH.suzukiP‖ +
-      |h| ^ 7 * FQFP.BCH.suzukiSepticConstant a b FQFP.BCH.suzukiP
-'FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+    |h| ^ 5 * ∑ i, FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight i * ‖FQFP.BCH.binaryQuinticCommutator a b i‖
+'FQFP.BCH.norm_suzukiProduct_sub_exp_le_weighted_of_skewAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FQFP.BCH.suzuki_groupedConjBound_four_le.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A] (a b : A) :
+  have Z := FQFP.BCH.fiveStageStrangHalfGenerator a b FQFP.BCH.suzukiP;
+  2 * TrotterError.groupedConjBound (fun i => -Z i) Z (-(1 / 2) • (a + b)) 4 / 5 ≤
+    ∑ i, FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight i * ‖FQFP.BCH.binaryQuinticCommutator a b i‖
+'FQFP.BCH.suzuki_groupedConjBound_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight : Fin 8 → ℝ
+'FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FQFP.BCH.binaryQuinticCommutator.{u_1} {𝔸 : Type u_1} [Ring 𝔸] (A B : 𝔸) : Fin 8 → 𝔸
+'FQFP.BCH.binaryQuinticCommutator' depends on axioms: [propext, Quot.sound]
 FQFP.BCH.suzukiQuinticTerm_eq_hallSum.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (a b : A) (u : ℝ) :
   FQFP.BCH.suzukiQuinticTerm a b u = ∑ i, FQFP.BCH.suzukiHallCoeff u i • FQFP.BCH.suzukiHallElement a b i
 'FQFP.BCH.suzukiQuinticTerm_eq_hallSum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -265,6 +275,13 @@ FQFP.BCH.norm_suzukiQuinticTerm_suzukiP_le_div_eight.{u_1} {A : Type u_1} [Norme
   ‖FQFP.BCH.suzukiQuinticTerm a b FQFP.BCH.suzukiP‖ ≤
     (∑ i, FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight i * ‖FQFP.BCH.binaryQuinticCommutator a b i‖) / 8
 'FQFP.BCH.norm_suzukiQuinticTerm_suzukiP_le_div_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℚ A]
+  [CompleteSpace A] [StarRing A] [CStarRing A] [StarModule ℝ A] (a b : A) (ha : star a = -a) (hb : star b = -b)
+  (h : ℝ) :
+  ‖FQFP.BCH.fiveStageStrangProduct a b FQFP.BCH.suzukiP h - NormedSpace.exp (h • (a + b))‖ ≤
+    |h| ^ 5 * ‖FQFP.BCH.suzukiQuinticTerm a b FQFP.BCH.suzukiP‖ +
+      |h| ^ 7 * FQFP.BCH.suzukiSepticConstant a b FQFP.BCH.suzukiP
+'FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 FQFP.BCH.norm_suzukiProduct_sub_exp_le_grouped_of_skewAdjoint.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℚ A]
   [CompleteSpace A] [StarRing A] [CStarRing A] [StarModule ℝ A] (a b : A) (ha : star a = -a) (hb : star b = -b)
   (h : ℝ) :

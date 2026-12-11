@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "projectName": "Foresight Quantum Formalization Projects",
   "repository": "https://github.com/BryceT233/Foresight-Quantum-Formalization-Projects",
-  "commit": "c9400f5cdbb70dad47a36856728e31ce4a747b63",
-  "auditDate": "2026-12-07",
+  "commit": "24c84643eea2715ffca2a602d8b79f77f933dfac",
+  "auditDate": "2026-12-11",
   "scope": "The catalog covers the project’s first Trotter-error formalization, the authors’ Lean 4 study, polygon product formulas, randomized Trotter–Suzuki and the mixing lemma, qDRIFT and its controlled extensions, and low-energy Trotterization. It indexes main mathematical results and selected supporting lemmas. Numerical benchmarks and application-specific resource comparisons are outside the audit.",
   "method": "The audit compares each indexed conclusion and its hypotheses with the named Lean declarations at the linked Git commit. The proof audit records Lean’s transitive axiom checks. The notes in each row identify the main proof steps and explain any difference in scope.",
   "statuses": [
@@ -216,7 +216,7 @@
         {
           "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
           "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
-          "line": 124
+          "line": 123
         }
       ],
       "dependency": "Local commutator growth, pair-commutator count, circuit subdivision, and semantics of parallel disjoint gates."
@@ -243,17 +243,17 @@
         {
           "name": "TrotterError.errorType_additive",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 571
+          "line": 471
         },
         {
           "name": "TrotterError.errorType_multiplicative",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 602
+          "line": 502
         },
         {
           "name": "TrotterError.errorType_exponentiated",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorTypes.lean",
-          "line": 584
+          "line": 484
         }
       ],
       "dependency": "Product differentiation, Duhamel’s formula, Dyson evolution and the interaction picture."
@@ -280,7 +280,7 @@
         {
           "name": "TrotterError.errorOrderCond_iff",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OrderCondition.lean",
-          "line": 167
+          "line": 136
         }
       ],
       "dependency": "Differentiation and integration of the error representations with Taylor order estimates."
@@ -307,7 +307,7 @@
         {
           "name": "TrotterError.commutatorExpansion_conj",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Commutator/Expansion/Identity.lean",
-          "line": 479
+          "line": 476
         }
       ],
       "dependency": "One-factor Taylor remainder for exponential conjugation and induction on the sequence."
@@ -334,22 +334,22 @@
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 396
+          "line": 333
         },
         {
           "name": "TrotterError.multiplicative_error_bound_comm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 523
+          "line": 430
         },
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 437
+          "line": 375
         },
         {
           "name": "TrotterError.multiplicative_error_bound_comm_scaling_of_skewAdjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 580
+          "line": 470
         }
       ],
       "dependency": "Error representation, finite conjugation, lower-order cancellation, ordered commutator counting, and residual integration."
@@ -376,12 +376,12 @@
         {
           "name": "TrotterError.trotter_error_bound_comm_scaling_pow",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 628
+          "line": 509
         },
         {
           "name": "TrotterError.trotter_error_le_of_comm_scaling_ceil_le",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 663
+          "line": 544
         }
       ],
       "dependency": "Skew-adjoint single-step estimate, telescoping over contractions, exponential splitting, and ceiling arithmetic."
@@ -404,12 +404,12 @@
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 253
+          "line": 184
         },
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling_of_skew_adjoint",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 393
+          "line": 300
         }
       ],
       "dependency": "Uniform derivative bounds for the finite product and Taylor’s formula with the local order condition."
@@ -432,7 +432,7 @@
         {
           "name": "TrotterError.trotter_number_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 492
+          "line": 395
         }
       ],
       "dependency": "The skew-adjoint single-step estimate, exponential splitting, and telescoping over r contractive factors."
@@ -455,7 +455,7 @@
         {
           "name": "TrotterError.firstOrder_bound",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 212
+          "line": 189
         }
       ],
       "dependency": "Binary Duhamel estimate plus the inductive split of the ordered product."
@@ -482,12 +482,12 @@
         {
           "name": "TrotterError.secondOrder_bound",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 489
+          "line": 439
         },
         {
           "name": "TrotterError.secondOrder_twoTerm",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Prefactor.lean",
-          "line": 417
+          "line": 389
         }
       ],
       "dependency": "Symmetric two-generator Duhamel estimate and telescoping over suffixes."
@@ -550,7 +550,7 @@
         {
           "name": "TrotterError.isOrderOf_suzuki2Data",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/LowOrder.lean",
-          "line": 58
+          "line": 57
         },
         {
           "name": "TrotterError.expListTerm_suzukiData",
@@ -616,29 +616,40 @@
       "sources": [
         {
           "paper": "1912.08854v3",
-          "location": "Appendix J, Proposition J.1"
+          "location": "Appendix J, Proposition J.1, Eq. (319)",
+          "anchor": "#A10.E319"
         },
         {
           "paper": "2611.27359v1",
           "location": "§3.1 and Appendix B.3"
         }
       ],
-      "assumptions": "Canonical five-block Suzuki coefficient; two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure.",
-      "status": "unverified",
-      "progress": "Located the general staged bound, the signed local estimate, and the explicit Appendix J weights used in the coefficient comparison below. A callable theorem for the exact all-step prefactor has yet to be verified.",
+      "assumptions": "Canonical five-block Suzuki coefficient, two skew-adjoint generators in a complete C*-normed algebra with the real scalar structure, and any real step h.",
+      "status": "formalized",
+      "progress": "Reading the three outer brackets from left to right with [B,A] innermost, the words AAA, AAB, ABA, ABB, BAA, BAB, BBA, BBB have respective weights (47, 57, 46, 74, 97, 97, 173, 284)/10000.",
       "lean": [
         {
-          "name": "TrotterError.trotter_error_bound_comm_scaling_of_skewAdjoint",
-          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/ErrorBounds.lean",
-          "line": 437
+          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_weighted_of_skewAdjoint",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/QuinticPrefactor.lean",
+          "line": 300
         },
         {
-          "name": "FQFP.BCH.norm_suzukiProduct_sub_exp_le_of_skewAdjoint",
-          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/LocalError.lean",
-          "line": 153
+          "name": "FQFP.BCH.suzuki_groupedConjBound_four_le",
+          "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/QuinticPrefactor.lean",
+          "line": 273
+        },
+        {
+          "name": "FQFP.BCH.suzukiFourthOrderCommutatorBoundWeight",
+          "path": "FQFP/Analysis/Normed/Algebra/BCH/CommutatorWeights.lean",
+          "line": 62
+        },
+        {
+          "name": "FQFP.BCH.binaryQuinticCommutator",
+          "path": "FQFP/Algebra/Lie/BCH/CommutatorFamily.lean",
+          "line": 39
         }
       ],
-      "remaining": "Verify the eight weights and their factor ordering against a callable FQFP result."
+      "dependency": "The six half-stages give a fourth-order grouped defect. Rational enclosures bound its integrated coefficients componentwise, and the oriented defect integral covers both signs of h."
     },
     {
       "id": "suzuki-quintic-coeff",
@@ -746,7 +757,7 @@
         {
           "name": "FQFP.BCH.suzukiCenteredSepticTerm_eq_bch",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Suzuki/CenteredSepticJet.lean",
-          "line": 158
+          "line": 154
         },
         {
           "name": "FQFP.SuzukiSepticCertificate.suzukiCenteredSepticTerm_eq_nestedPolynomialValue",
@@ -920,12 +931,12 @@
         {
           "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_sub_le",
           "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
-          "line": 171
+          "line": 158
         },
         {
           "name": "Qudit.QuantumChannel.diamondNorm_randomUnitary_pow_sub_pow_le",
           "path": "FQFP/CQM/Qudit/Error/RandomUnitary.lean",
-          "line": 185
+          "line": 170
         }
       ],
       "dependency": "The proof expands the mixed conjugations, estimates each term after tensoring with an identity, and telescopes channel powers."
@@ -954,7 +965,7 @@
         {
           "name": "Qudit.diamondNorm_randomizedLieTrotter_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedLieTrotter.lean",
-          "line": 143
+          "line": 140
         }
       ],
       "dependency": "Quadratic cancellation under reversal, exponential tails, the mixing inequality, and channel composition."
@@ -1041,7 +1052,7 @@
         {
           "name": "Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedSuzuki.lean",
-          "line": 121
+          "line": 131
         }
       ],
       "dependency": "Arbitrary Suzuki order, averaged coefficient cancellation and tail, mixing inequality, and channel composition."
@@ -1075,7 +1086,7 @@
         {
           "name": "Qudit.lieTrotterPath_length_le_rate",
           "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
-          "line": 225
+          "line": 220
         }
       ],
       "dependency": "The segment selector bounds both terms of the mixed channel error. The path length follows by counting the generators in each slice."
@@ -1104,7 +1115,7 @@
         {
           "name": "Qudit.randomizedSuzukiPath_length_le_rate",
           "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
-          "line": 237
+          "line": 232
         }
       ],
       "dependency": "Explicit step selection bounds both terms of Theorem 2. Staged-list length gives the gate count, which converts the segment rate into the gate rate."
@@ -1133,12 +1144,12 @@
         {
           "name": "Qudit.deterministicSuzuki_precision_and_cost",
           "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
-          "line": 202
+          "line": 198
         },
         {
           "name": "Qudit.deterministicSuzukiPath_length_le_rate",
           "path": "FQFP/CQM/Qudit/Error/SimulationCost.lean",
-          "line": 252
+          "line": 247
         }
       ],
       "dependency": "Suzuki order gives a single-step exponential tail. Channel telescoping and staged-list length give precision and cost."
@@ -1191,12 +1202,12 @@
         {
           "name": "Qudit.half_diamondNorm_qDriftStep_sub_le",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 145
+          "line": 141
         },
         {
           "name": "Qudit.half_diamondNorm_qDriftStep_sub_le_exp",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 161
+          "line": 157
         }
       ],
       "dependency": "The time-integral conjugation remainder is bounded in trace norm after adjoining a reference system. The mixture cancels the linear term."
@@ -1220,12 +1231,12 @@
         {
           "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 152
+          "line": 148
         },
         {
           "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le_exp",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 169
+          "line": 165
         }
       ],
       "dependency": "Channel contraction gives the telescoping bound, and the ideal fractional-time channel iterates to the full-time target."
@@ -1249,12 +1260,12 @@
         {
           "name": "Qudit.traceDistance_qDriftStep_iterate_le",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 177
+          "line": 173
         },
         {
           "name": "Qudit.abs_sum_probability_qDriftStep_iterate_sub_le",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 187
+          "line": 183
         }
       ],
       "dependency": "The amplified trace-norm inequality specializes to densities. An event effect lies between zero and the identity."
@@ -1302,12 +1313,12 @@
         {
           "name": "Qudit.qDriftSteps_le_card_sq_rate",
           "path": "FQFP/CQM/Qudit/Error/QDriftCost.lean",
-          "line": 69
+          "line": 81
         },
         {
           "name": "Qudit.qDriftSteps_le_card_rate",
           "path": "FQFP/CQM/Qudit/Error/QDriftCost.lean",
-          "line": 82
+          "line": 94
         }
       ],
       "dependency": "Bound the ceiling by 2(λt)²/ε + 1 and substitute the corresponding inequality for λ."
@@ -1751,12 +1762,12 @@
         {
           "name": "Qudit.norm_simulation_apply_le_of_tail",
           "path": "FQFP/CQM/Qudit/Error/LowEnergyState.lean",
-          "line": 111
+          "line": 105
         },
         {
           "name": "Qudit.norm_simulation_apply_le_of_gaussian",
           "path": "FQFP/CQM/Qudit/Error/LowEnergyState.lean",
-          "line": 135
+          "line": 129
         }
       ],
       "dependency": "The complementary projection contributes at most twice the square root of the tail probability.",
@@ -1778,12 +1789,12 @@
         {
           "name": "TrotterError.ProductFormulaData.eval_zero",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/Data.lean",
-          "line": 124
+          "line": 127
         },
         {
           "name": "TrotterError.trotter_error_bound_one_norm_scaling",
           "path": "FQFP/Analysis/Normed/Algebra/ProductFormula/OneNormScaling.lean",
-          "line": 253
+          "line": 184
         }
       ]
     },
@@ -1811,7 +1822,7 @@
         {
           "name": "QuantumProgram.localPolygonLayers_error_depth_gates",
           "path": "FQFP/QuantumProgram/Circuit/LocalPolygon.lean",
-          "line": 124
+          "line": 123
         }
       ]
     },
@@ -1849,7 +1860,7 @@
         {
           "name": "Qudit.half_diamondNorm_qDriftStep_pow_sub_le",
           "path": "FQFP/CQM/Qudit/Error/QDrift.lean",
-          "line": 152
+          "line": 148
         },
         {
           "name": "QuantumProgram.qDrift_precision_and_cost",
@@ -1897,12 +1908,12 @@
         {
           "name": "Qudit.diamondNorm_randomizedLieTrotter_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedLieTrotter.lean",
-          "line": 143
+          "line": 140
         },
         {
           "name": "Qudit.diamondNorm_randomizedSuzuki_hamiltonian_le",
           "path": "FQFP/CQM/Qudit/Error/RandomizedSuzuki.lean",
-          "line": 121
+          "line": 131
         }
       ]
     }
